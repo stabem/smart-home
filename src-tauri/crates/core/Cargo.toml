@@ -1,0 +1,8 @@
+[package]
+name = "smart-home-core"
+description = "Device, store and layout logic of Smart Home Tray, free of any GUI dependency"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

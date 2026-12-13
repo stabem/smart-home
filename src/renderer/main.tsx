@@ -1,13 +1,21 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
+import { DotLottie } from '@lottiefiles/dotlottie-web'
+import lottieWasm from '@lottiefiles/dotlottie-web/dotlottie-player.wasm?url'
 import { App } from './App'
 import { createFixtureApi } from './fixtures'
+import { createTauriApi, insideTauri } from './tauri-api'
 import type { SmartHomeApi } from '../shared/types'
 import './style.css'
 
 declare global {
   interface Window { api?: SmartHomeApi }
 }
+
+// The player otherwise downloads its WebAssembly from a public CDN at run time; ship it with the app.
+DotLottie.setWasmUrl(lottieWasm)
+
+if (!window.api && insideTauri()) window.api = createTauriApi()
 
 const fixture = new URLSearchParams(location.search).get('fixture')
 if (fixture === 'house' || fixture === 'house10' || fixture === 'empty' || !window.api) document.body.classList.add('fixtureMode')
