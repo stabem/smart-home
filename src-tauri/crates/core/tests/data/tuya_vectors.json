@@ -1,0 +1,1880 @@
+{
+ "key": "6162636465666768696a6b6c6d6e6f70",
+ "nonce": "0102030405060708090a0b0c",
+ "udpKey": "6c1ec8e2bb9bb59ab50b0daf649b410a",
+ "pack": [
+  {
+   "version": "3.3",
+   "cmd": 3,
+   "seq": 3,
+   "plain": "",
+   "frame": "000055aa0000000300000003000000188e64ce873f174dbb2423fcd814580e1566612f0e0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 3,
+   "seq": 1003,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003eb0000000300000028e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef15f981c430000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 3,
+   "seq": 2003,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007d3000000030000003877de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea81b311b800000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 3,
+   "seq": 3003,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bbb0000000300000028c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e15228a18540000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 3,
+   "seq": 4003,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fa3000000030000006874532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e153df1d2630000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 5,
+   "seq": 5,
+   "plain": "",
+   "frame": "000055aa0000000500000005000000188e64ce873f174dbb2423fcd814580e15fb87466e0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 5,
+   "seq": 1005,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003ed0000000500000028e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1f6b80b860000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 5,
+   "seq": 2005,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007d5000000050000003877de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea8956d511f0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 5,
+   "seq": 3005,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bbd0000000500000028c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e158baa0f910000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 5,
+   "seq": 4005,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fa5000000050000006874532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e15078934be0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 7,
+   "seq": 7,
+   "plain": "",
+   "frame": "000055aa000000070000000700000027332e330000000000000000000000008e64ce873f174dbb2423fcd814580e1563819e030000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 7,
+   "seq": 1007,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003ef0000000700000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1d1c024c20000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 7,
+   "seq": 2007,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007d70000000700000047332e3300000000000000000000000077de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea874dbf7f30000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 7,
+   "seq": 3007,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bbf0000000700000037332e33000000000000000000000000c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e1580fb8e8e0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 7,
+   "seq": 4007,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fa70000000700000077332e3300000000000000000000000074532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e15430c6f5a0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 8,
+   "seq": 8,
+   "plain": "",
+   "frame": "000055aa000000080000000800000027332e330000000000000000000000008e64ce873f174dbb2423fcd814580e15cfdf7eec0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 8,
+   "seq": 1008,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003f00000000800000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef15131e4e60000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 8,
+   "seq": 2008,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007d80000000800000047332e3300000000000000000000000077de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea887cbcdc70000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 8,
+   "seq": 3008,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bc00000000800000037332e33000000000000000000000000c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e150ccad40c0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 8,
+   "seq": 4008,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fa80000000800000077332e3300000000000000000000000074532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e15599d8fc90000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 10,
+   "seq": 10,
+   "plain": "",
+   "frame": "000055aa0000000a0000000a000000188e64ce873f174dbb2423fcd814580e1555c9a65f0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 10,
+   "seq": 1010,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003f20000000a00000028e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef19c5092970000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 10,
+   "seq": 2010,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007da0000000a0000003877de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea8f832640f0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 10,
+   "seq": 3010,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bc20000000a00000028c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e15e41500910000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 10,
+   "seq": 4010,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000faa0000000a0000006874532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e1583fc094a0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 13,
+   "seq": 13,
+   "plain": "",
+   "frame": "000055aa0000000d0000000d00000027332e330000000000000000000000008e64ce873f174dbb2423fcd814580e151d3a23760000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 13,
+   "seq": 1013,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003f50000000d00000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef12f7eb2150000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 13,
+   "seq": 2013,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007dd0000000d00000047332e3300000000000000000000000077de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea8d6c4242b0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 13,
+   "seq": 3013,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bc50000000d00000037332e33000000000000000000000000c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e15728582ff0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 13,
+   "seq": 4013,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fad0000000d00000077332e3300000000000000000000000074532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e15e6c22d870000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 16,
+   "seq": 16,
+   "plain": "",
+   "frame": "000055aa0000001000000010000000188e64ce873f174dbb2423fcd814580e153b612e3c0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 16,
+   "seq": 1016,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003f80000001000000028e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1de7df0240000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 16,
+   "seq": 2016,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007e0000000100000003877de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea8c38cc0f80000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 16,
+   "seq": 3016,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bc80000001000000028c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e15a63862220000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 16,
+   "seq": 4016,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fb0000000100000006874532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e15cae7324a0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 19,
+   "seq": 19,
+   "plain": "",
+   "frame": "000055aa000000130000001300000027332e330000000000000000000000008e64ce873f174dbb2423fcd814580e159ef6e4e90000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 19,
+   "seq": 1019,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003fb0000001300000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1f38c794f0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 19,
+   "seq": 2019,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007e30000001300000047332e3300000000000000000000000077de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea8f0d26ddf0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 19,
+   "seq": 3019,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bcb0000001300000037332e33000000000000000000000000c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e15ae7749a50000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.3",
+   "cmd": 19,
+   "seq": 4019,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fb30000001300000077332e3300000000000000000000000074532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e15d3e1eca10000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 3,
+   "seq": 3,
+   "plain": "",
+   "frame": "000055aa0000000300000003000000348e64ce873f174dbb2423fcd814580e15bd98c649696016e4bb69d08bad5eb2d6c79b72b1071afaf553e14df0d132333d0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 3,
+   "seq": 1003,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003eb0000000300000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1d774ef2c06df2b0507d7df61b72e04a349cbc937229d3cb1aec87d3eaf5473090000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 3,
+   "seq": 2003,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007d3000000030000005477de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea87845eb1d1f457d60027758fd69ed7d6a7c562886c455bd51eca1796cd74f34bd0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 3,
+   "seq": 3003,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bbb0000000300000044c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e15bd09a4cda50f18b2268eb958b3e5ea3a66459a2341aa5c2fcd613692a836fb570000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 3,
+   "seq": 4003,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fa3000000030000008474532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e15478f68c1356026af06cc02efa24832e4c9595a32190aaa8529565f25a8293f3e0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 5,
+   "seq": 5,
+   "plain": "",
+   "frame": "000055aa0000000500000005000000348e64ce873f174dbb2423fcd814580e15a29db57474857aa3c51bfa109b4924b3ca56964ee45d14d01136d37d93d220900000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 5,
+   "seq": 1005,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003ed0000000500000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1a96e742a64205e2f0f9c106ea404e958321e3717e34ac2877d1505a26ccf8be80000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 5,
+   "seq": 2005,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007d5000000050000005477de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea8068ce986c2649977ec085330133489e6b2d3ccc92390b3559dd4feefc859e1740000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 5,
+   "seq": 3005,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bbd0000000500000044c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e15406c3f42ff64a3037a9b540f50015b89363f778bbdf0b12bab4f6963efba97c20000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 5,
+   "seq": 4005,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fa5000000050000008474532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e1512d678cf5f8ad7d7371fb7beda5a5591c0c6a083ab151e78539d7aceac656dc00000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 7,
+   "seq": 7,
+   "plain": "",
+   "frame": "000055aa0000000700000007000000348e64ce873f174dbb2423fcd814580e15fb5b0984f36a263c3faa4b54c1f9e132553d0858be8aca9016cc81eb682e66fd0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 7,
+   "seq": 1007,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003ef0000000700000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef189083bed7b7e5254b3bb694cdec2b995364b0426e3d682d2912b64217eae175d0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 7,
+   "seq": 2007,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007d7000000070000005477de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea85194a892f65949f5dcec63339aa022812adcc1be8b99852f5ab5b4e9536f86830000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 7,
+   "seq": 3007,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bbf0000000700000044c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e15f6d89938dacaf9c48105955d4f0140a0ac847b35c208c042eff4b8e3996191660000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 7,
+   "seq": 4007,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fa7000000070000008474532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e1540ce2c0e4a43bdaeaa1a324dab1ee596c99b25ac4706ebbb5250099a3a9c24a90000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 8,
+   "seq": 8,
+   "plain": "",
+   "frame": "000055aa0000000800000008000000348e64ce873f174dbb2423fcd814580e15563070ed55e82bfbdcfc997bf5ba2e6542e9f25188d317d6340dabd9054a874d0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 8,
+   "seq": 1008,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003f00000000800000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1cdf4196e1b020014c93441f27fa31473c8b57457eadf3ce1415e59fcd5f72b5b0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 8,
+   "seq": 2008,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007d8000000080000005477de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea8489652cf9645a5d34391ee789b165211945c56b4a4f392d9d141b02a9e8da1680000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 8,
+   "seq": 3008,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bc00000000800000044c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e15eba0c0aad2f050f1ecf990079c0d6c8cc5084de218a14cb20c68bd6bf811c21f0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 8,
+   "seq": 4008,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fa8000000080000008474532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e15b65243716ddba5ffafd4e5125fe216108902865b7a7c0f688253786f941ef3890000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 10,
+   "seq": 10,
+   "plain": "",
+   "frame": "000055aa0000000a0000000a000000348e64ce873f174dbb2423fcd814580e155b0af6d39458baecdfa5013389d585367b9801b8b8ab3f2606cad22497792ea20000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 10,
+   "seq": 1010,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003f20000000a00000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1c3ac8f1a47aca2683af586e0c5689b829e919c88243b85e6d3b0b25d3ceed7830000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 10,
+   "seq": 2010,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007da0000000a0000005477de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea8a5c526d18937296ccdedd1c251e9123ef1ecd276fe86adea11dc28ee181299ef0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 10,
+   "seq": 3010,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bc20000000a00000044c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e15c473c237428585dd1bd25de57cc805c56286d9b0e0478ea779aedd3ae1894a050000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 10,
+   "seq": 4010,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000faa0000000a0000008474532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e1543f83690b676dbbd8d48aac5cc39a6a6da3d0b5fea8abd86a57bf7a4dfd7a5b50000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 13,
+   "seq": 13,
+   "plain": "",
+   "frame": "000055aa0000000d0000000d000000348e64ce873f174dbb2423fcd814580e15ef907e769cef86644423606f290e74cbfedd7302fe5ab8d5876362b45a390d1b0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 13,
+   "seq": 1013,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003f50000000d00000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1fb354f64ae0818a02d8ddc923d201c81b2135eb39617e1cd387fa88309b702ed0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 13,
+   "seq": 2013,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007dd0000000d0000005477de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea81b9376949aa7a86198d209af650960469b5d3ee5446600cd1721f2c206fa51380000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 13,
+   "seq": 3013,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bc50000000d00000044c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e15a810f9bab4edf96a1b445426a500f4b2600a6e1167068ab2a9f15aff6e187eb40000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 13,
+   "seq": 4013,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fad0000000d0000008474532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e15eca47c89736d16059964d85d8b09b277bbf770d714c0dbf8b3d86da242ec76ed0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 16,
+   "seq": 16,
+   "plain": "",
+   "frame": "000055aa0000001000000010000000348e64ce873f174dbb2423fcd814580e151b4bca812e1c6994ef3ce7c2824e15d610714aa1176e4273b63b15e9dd8dce570000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 16,
+   "seq": 1016,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003f80000001000000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1966fa3674df7378b7f05c8f8c915114546831572b542947693fd3b5a2cdb3d800000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 16,
+   "seq": 2016,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007e0000000100000005477de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea85ae0be51df8b7dbe04a0bb313fe07537fdf8b714e3ab0d0211b1dc63628417200000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 16,
+   "seq": 3016,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bc80000001000000044c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e155d5ea8b041dcc18e4a1cda92f4b5aaefb6b10b633243f5186fd316d938d350370000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 16,
+   "seq": 4016,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fb0000000100000008474532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e1531b329482e531fd35b6d9c6ff27b9d77ca8b606c0a478757d487960b1c43c0020000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 19,
+   "seq": 19,
+   "plain": "",
+   "frame": "000055aa0000001300000013000000348e64ce873f174dbb2423fcd814580e15fff4fc858473c0c3edf17b00caafd9962ac28bb9de2c63fe5ac6e447a76178520000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 19,
+   "seq": 1019,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000055aa000003fb0000001300000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef145f9846bf2454da5bf92f839798ba0114cca89b83db179682ac218a32baafdbf0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 19,
+   "seq": 2019,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000055aa000007e3000000130000005477de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea88af593fb942b65919525894598c292e492e5eeb7cec289b716764b3d98156f620000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 19,
+   "seq": 3019,
+   "plain": "78787878787878787878787878787878",
+   "frame": "000055aa00000bcb0000001300000044c58e46edf06678e182d8fe1d500836308e64ce873f174dbb2423fcd814580e152157b279dfb2d0a592ee9dee44366a9f671b58f2d1541b8a6c3040ba62891d520000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "cmd": 19,
+   "seq": 4019,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "000055aa00000fb3000000130000008474532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf8674532cc3256c1723fb80fb2f933dbf868e64ce873f174dbb2423fcd814580e15d190d0626c3f2c8d07a2b39649de188a4277208e1e6dc8e1e8915751658c2ef70000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 3,
+   "seq": 3,
+   "plain": "",
+   "frame": "00006699000000000003000000030000001c0102030405060708090a0b0cc4215c63cec4dba5ee9dd42d0b7bcdb400009966",
+   "unpacked": {
+    "cmd": 3,
+    "payload": ""
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 3,
+   "seq": 1003,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000066990000000003eb000000030000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be99aaef08e1bfd82703311dce05aae93a500009966",
+   "unpacked": {
+    "cmd": 3,
+    "payload": "7b22647073223a7b2231223a747275657d7d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 3,
+   "seq": 2003,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000066990000000007d300000003000000400102030405060708090a0b0caf7608e088790f6b672c73f3e341e6dbd4b882f56b3abb16cb2753e476e44d6b2359c6838f6f5e73c6f73e08b1502621e638737100009966",
+   "unpacked": {
+    "cmd": 3,
+    "payload": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 3,
+   "seq": 3003,
+   "plain": "78787878787878787878787878787878",
+   "frame": "00006699000000000bbb000000030000002c0102030405060708090a0b0cac2c17efb96555293d3862ecf34db392563f84b3a663154644b91bbcf3bc811900009966",
+   "unpacked": {
+    "cmd": 3,
+    "payload": "78787878787878787878787878787878"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 3,
+   "seq": 4003,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "00006699000000000fa3000000030000006c0102030405060708090a0b0c17f5ac3602bceef086e1d9354894084b35356330cded31d32abcb229dc22e6becdc9275fd9286b5f7d2dae2a5ad44383133e0f94284cf7222f7c30b15651e0e1ca3ec653511f3d0268eff905b99c07c0fa5bd7a7d11aa01de476bb6214069c7400009966",
+   "unpacked": {
+    "cmd": 3,
+    "payload": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 5,
+   "seq": 5,
+   "plain": "",
+   "frame": "00006699000000000005000000050000001c0102030405060708090a0b0c22ba8af799a9c8f83540a456f6615f3900009966",
+   "unpacked": {
+    "cmd": 5,
+    "payload": ""
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 5,
+   "seq": 1005,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000066990000000003ed000000050000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9c1c2bb54063fe24a3d665c7e2e8fb60d00009966",
+   "unpacked": {
+    "cmd": 5,
+    "payload": "7b22647073223a7b2231223a747275657d7d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 5,
+   "seq": 2005,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000066990000000007d500000005000000400102030405060708090a0b0caf7608e088790f6b672c73f3e341e6dbd4b882f56b3abb16cb2753e476e44d6b2359c6832e7816f35881eaa3489dd6f88db88c0700009966",
+   "unpacked": {
+    "cmd": 5,
+    "payload": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 5,
+   "seq": 3005,
+   "plain": "78787878787878787878787878787878",
+   "frame": "00006699000000000bbd000000050000002c0102030405060708090a0b0cac2c17efb96555293d3862ecf34db3924467a0cf29c33ad189611abfb02decee00009966",
+   "unpacked": {
+    "cmd": 5,
+    "payload": "78787878787878787878787878787878"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 5,
+   "seq": 4005,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "00006699000000000fa5000000050000006c0102030405060708090a0b0c17f5ac3602bceef086e1d9354894084b35356330cded31d32abcb229dc22e6becdc9275fd9286b5f7d2dae2a5ad44383133e0f94284cf7222f7c30b15651e0e1ca3ec653511f3d0268eff905b99c07c0a3e99c5ca092fc17467986ce7b85618400009966",
+   "unpacked": {
+    "cmd": 5,
+    "payload": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 7,
+   "seq": 7,
+   "plain": "",
+   "frame": "00006699000000000007000000070000001c0102030405060708090a0b0c7f33c77bab72c6337c0b8b805d68d14200009966",
+   "unpacked": {
+    "cmd": 7,
+    "payload": ""
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 7,
+   "seq": 1007,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000066990000000003ef000000070000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9f7197de20d7e3da3c74b23f40290aa9500009966",
+   "unpacked": {
+    "cmd": 7,
+    "payload": "7b22647073223a7b2231223a747275657d7d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 7,
+   "seq": 2007,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000066990000000007d700000007000000400102030405060708090a0b0caf7608e088790f6b672c73f3e341e6dbd4b882f56b3abb16cb2753e476e44d6b2359c6834e8ad1732d53a6c5e02686b054c726d500009966",
+   "unpacked": {
+    "cmd": 7,
+    "payload": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 7,
+   "seq": 3007,
+   "plain": "78787878787878787878787878787878",
+   "frame": "00006699000000000bbf000000070000002c0102030405060708090a0b0cac2c17efb96555293d3862ecf34db392f450431b535cdfa332291a41715d37bc00009966",
+   "unpacked": {
+    "cmd": 7,
+    "payload": "78787878787878787878787878787878"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 7,
+   "seq": 4007,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "00006699000000000fa7000000070000006c0102030405060708090a0b0c17f5ac3602bceef086e1d9354894084b35356330cded31d32abcb229dc22e6becdc9275fd9286b5f7d2dae2a5ad44383133e0f94284cf7222f7c30b15651e0e1ca3ec653511f3d0268eff905b99c07c02a87a50a701537eed87c9255a104352b00009966",
+   "unpacked": {
+    "cmd": 7,
+    "payload": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 8,
+   "seq": 8,
+   "plain": "",
+   "frame": "00006699000000000008000000080000001c0102030405060708090a0b0ce24981192e1e6926265fd34a59d0bd1f00009966",
+   "unpacked": {
+    "cmd": 8,
+    "payload": ""
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 8,
+   "seq": 1008,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000066990000000003f0000000080000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9a25441ca7036bcf445d96fe8297c1abf00009966",
+   "unpacked": {
+    "cmd": 8,
+    "payload": "7b22647073223a7b2231223a747275657d7d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 8,
+   "seq": 2008,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000066990000000007d800000008000000400102030405060708090a0b0caf7608e088790f6b672c73f3e341e6dbd4b882f56b3abb16cb2753e476e44d6b2359c6839e2fe4325e8565c7ef5b9f6e3606a78300009966",
+   "unpacked": {
+    "cmd": 8,
+    "payload": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 8,
+   "seq": 3008,
+   "plain": "78787878787878787878787878787878",
+   "frame": "00006699000000000bc0000000080000002c0102030405060708090a0b0cac2c17efb96555293d3862ecf34db39216ba4f093b47137b783e8b38526cccb100009966",
+   "unpacked": {
+    "cmd": 8,
+    "payload": "78787878787878787878787878787878"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 8,
+   "seq": 4008,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "00006699000000000fa8000000080000006c0102030405060708090a0b0c17f5ac3602bceef086e1d9354894084b35356330cded31d32abcb229dc22e6becdc9275fd9286b5f7d2dae2a5ad44383133e0f94284cf7222f7c30b15651e0e1ca3ec653511f3d0268eff905b99c07c0b53a17012bc1a1fecd6577db49c2303300009966",
+   "unpacked": {
+    "cmd": 8,
+    "payload": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 10,
+   "seq": 10,
+   "plain": "",
+   "frame": "0000669900000000000a0000000a0000001c0102030405060708090a0b0cbfc0cc951cc567ed6f14fc9cf2d9336400009966",
+   "unpacked": {
+    "cmd": 10,
+    "payload": ""
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 10,
+   "seq": 1010,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000066990000000003f20000000a0000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9948f877c7b77631dbff410620563062700009966",
+   "unpacked": {
+    "cmd": 10,
+    "payload": "7b22647073223a7b2231223a747275657d7d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 10,
+   "seq": 2010,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000066990000000007da0000000a000000400102030405060708090a0b0caf7608e088790f6b672c73f3e341e6dbd4b882f56b3abb16cb2753e476e44d6b2359c683fedd23b22b5729a147e0cf26ef790d5100009966",
+   "unpacked": {
+    "cmd": 10,
+    "payload": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 10,
+   "seq": 3010,
+   "plain": "78787878787878787878787878787878",
+   "frame": "00006699000000000bc20000000a0000002c0102030405060708090a0b0cac2c17efb96555293d3862ecf34db392a68dacdd41d8f609c3768bc6931c17e300009966",
+   "unpacked": {
+    "cmd": 10,
+    "payload": "78787878787878787878787878787878"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 10,
+   "seq": 4010,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "00006699000000000faa0000000a0000006c0102030405060708090a0b0c17f5ac3602bceef086e1d9354894084b35356330cded31d32abcb229dc22e6becdc9275fd9286b5f7d2dae2a5ad44383133e0f94284cf7222f7c30b15651e0e1ca3ec653511f3d0268eff905b99c07c03c542e57fb466a07536063409343649c00009966",
+   "unpacked": {
+    "cmd": 10,
+    "payload": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 13,
+   "seq": 13,
+   "plain": "",
+   "frame": "0000669900000000000d0000000d0000001c0102030405060708090a0b0c969fbcc752c5f3d5106c1b0c5a4766d400009966",
+   "unpacked": {
+    "cmd": 13,
+    "payload": ""
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 13,
+   "seq": 1013,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000066990000000003f50000000d0000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9d48e2ffd6315ecd34c952f39674dadc300009966",
+   "unpacked": {
+    "cmd": 13,
+    "payload": "7b22647073223a7b2231223a747275657d7d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 13,
+   "seq": 2013,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000066990000000007dd0000000d000000400102030405060708090a0b0caf7608e088790f6b672c73f3e341e6dbd4b882f56b3abb16cb2753e476e44d6b2359c6836fb308f28fc8db39ea7097dbe846274e00009966",
+   "unpacked": {
+    "cmd": 13,
+    "payload": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 13,
+   "seq": 3013,
+   "plain": "78787878787878787878787878787878",
+   "frame": "00006699000000000bc50000000d0000002c0102030405060708090a0b0cac2c17efb96555293d3862ecf34db392ecce794bf3372b27530a8abab03517bd00009966",
+   "unpacked": {
+    "cmd": 13,
+    "payload": "78787878787878787878787878787878"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 13,
+   "seq": 4013,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "00006699000000000fad0000000d0000006c0102030405060708090a0b0c17f5ac3602bceef086e1d9354894084b35356330cded31d32abcb229dc22e6becdc9275fd9286b5f7d2dae2a5ad44383133e0f94284cf7222f7c30b15651e0e1ca3ec653511f3d0268eff905b99c07c0c0517907e28dd3f13e6dd4a11180333b00009966",
+   "unpacked": {
+    "cmd": 13,
+    "payload": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 16,
+   "seq": 16,
+   "plain": "",
+   "frame": "00006699000000000010000000100000001c0102030405060708090a0b0cfc26db4873aa2451492a12a5adbaf72900009966",
+   "unpacked": {
+    "cmd": 16,
+    "payload": ""
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 16,
+   "seq": 1016,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000066990000000003f8000000100000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9c3c6e0d34f124d22e541e0fe0046e5b000009966",
+   "unpacked": {
+    "cmd": 16,
+    "payload": "7b22647073223a7b2231223a747275657d7d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 16,
+   "seq": 2016,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000066990000000007e000000010000000400102030405060708090a0b0caf7608e088790f6b672c73f3e341e6dbd4b882f56b3abb16cb2753e476e44d6b2359c6832f632f12c96b18206dec77ce6a7fdcb800009966",
+   "unpacked": {
+    "cmd": 16,
+    "payload": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 16,
+   "seq": 3016,
+   "plain": "78787878787878787878787878787878",
+   "frame": "00006699000000000bc8000000100000002c0102030405060708090a0b0cac2c17efb96555293d3862ecf34db3929110c20ad5f29a40452bbfa75dda916800009966",
+   "unpacked": {
+    "cmd": 16,
+    "payload": "78787878787878787878787878787878"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 16,
+   "seq": 4016,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "00006699000000000fb0000000100000006c0102030405060708090a0b0c17f5ac3602bceef086e1d9354894084b35356330cded31d32abcb229dc22e6becdc9275fd9286b5f7d2dae2a5ad44383133e0f94284cf7222f7c30b15651e0e1ca3ec653511f3d0268eff905b99c07c011f338ecede0d1d44559816af7cdc7f200009966",
+   "unpacked": {
+    "cmd": 16,
+    "payload": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 19,
+   "seq": 19,
+   "plain": "",
+   "frame": "00006699000000000013000000130000001c0102030405060708090a0b0c6e6b3002581cadffa4c4aa985337be6f00009966",
+   "unpacked": {
+    "cmd": 19,
+    "payload": ""
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 19,
+   "seq": 1019,
+   "plain": "7b22647073223a7b2231223a747275657d7d",
+   "frame": "000066990000000003fb000000130000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9ee70c53e41f37d3fe27a20b13a56776400009966",
+   "unpacked": {
+    "cmd": 19,
+    "payload": "7b22647073223a7b2231223a747275657d7d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 19,
+   "seq": 2019,
+   "plain": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d",
+   "frame": "000066990000000007e300000013000000400102030405060708090a0b0caf7608e088790f6b672c73f3e341e6dbd4b882f56b3abb16cb2753e476e44d6b2359c6837fe88b5286507275910a8fa2dfbfa30300009966",
+   "unpacked": {
+    "cmd": 19,
+    "payload": "7b2267774964223a226c696768742d31222c226465764964223a226c696768742d31227d"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 19,
+   "seq": 3019,
+   "plain": "78787878787878787878787878787878",
+   "frame": "00006699000000000bcb000000130000002c0102030405060708090a0b0cac2c17efb96555293d3862ecf34db392793cd03492228d8ba3c7bf26fc12279300009966",
+   "unpacked": {
+    "cmd": 19,
+    "payload": "78787878787878787878787878787878"
+   }
+  },
+  {
+   "version": "3.5",
+   "cmd": 19,
+   "seq": 4019,
+   "plain": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1",
+   "frame": "00006699000000000fb3000000130000006c0102030405060708090a0b0c17f5ac3602bceef086e1d9354894084b35356330cded31d32abcb229dc22e6becdc9275fd9286b5f7d2dae2a5ad44383133e0f94284cf7222f7c30b15651e0e1ca3ec653511f3d0268eff905b99c07c03d2a1d115524ffd1145e1fbcc00c390a00009966",
+   "unpacked": {
+    "cmd": 19,
+    "payload": "c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1c3a1"
+   }
+  }
+ ],
+ "replies": [
+  {
+   "version": "3.3",
+   "key": "6162636465666768696a6b6c6d6e6f70",
+   "frame": "000055aa000000090000000a0000002c00000000e41e8d13f1d0f41f8e63a429020173521a80cc74c8530678a45f51b675be726f0d5f6ede0000aa55",
+   "unpacked": {
+    "cmd": 10,
+    "payload": "7b22647073223a7b2231223a747275652c2232223a35307d7d"
+   }
+  },
+  {
+   "version": "3.3",
+   "key": "6162636465666768696a6b6c6d6e6f70",
+   "frame": "000055aa00000009000000080000003b00000000332e330000000000000000000000008cbfd7c131992f504a004e29ac4e752d44ccdb0cc08b42857055c5de544f74e9be5a14550000aa55",
+   "unpacked": {
+    "cmd": 8,
+    "payload": "7b22647073223a7b2231223a66616c73657d7d"
+   }
+  },
+  {
+   "version": "3.3",
+   "key": "6162636465666768696a6b6c6d6e6f70",
+   "frame": "000055aa00000009000000070000000c00000000ff067a790000aa55",
+   "unpacked": {
+    "cmd": 7,
+    "payload": ""
+   }
+  },
+  {
+   "version": "3.3",
+   "key": "6162636465666768696a6b6c6d6e6f70",
+   "frame": "000055aa00000009000000070000002c00000001784bd4aa6a4217bea89e3feb4247cb753501e343adf247b94d2e2add6723882d89d7f5fd0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.4",
+   "key": "6162636465666768696a6b6c6d6e6f70",
+   "frame": "000055aa000000090000001000000048000000006fa1a6ffcfc0fb6ea200e892d8dc76b644ccdb0cc08b42857055c5de544f74e9864a0967a300e6daa7f370ea372ba820899177bc0d140f5f5f488a45e6e901140000aa55",
+   "unpacked": {
+    "cmd": 16,
+    "payload": "7b22647073223a7b223230223a747275657d7d"
+   }
+  },
+  {
+   "version": "3.4",
+   "key": "6162636465666768696a6b6c6d6e6f70",
+   "frame": "000055aa000000090000000d000000280000000005e6e70d9107ca41646546592b04714df2980d65944d7f405492edc5ed37090e0000aa55",
+   "unpacked": {
+    "cmd": 13,
+    "payload": ""
+   }
+  },
+  {
+   "version": "3.4",
+   "key": "6162636465666768696a6b6c6d6e6f70",
+   "frame": "000055aa000000090000000d0000002800000001b785bde12869a1aa11bcc14f86a1449ec77dd5a476cc5b2d2f966133a9b2566f0000aa55",
+   "unpacked": {
+    "error": "Tuya device rejected command"
+   }
+  },
+  {
+   "version": "3.5",
+   "key": "6162636465666768696a6b6c6d6e6f70",
+   "frame": "00006699000000000003000000100000003b0102030405060708090a0b0cd4546f97ba3f4930312138aef017af9a85b69aea2c7dd0489d6f04ed62fe588c20bb71caacb5587633ab2d9e06a93700009966",
+   "unpacked": {
+    "cmd": 16,
+    "payload": "000000007b2264617461223a7b22647073223a7b2231223a747275657d7d7d"
+   }
+  },
+  {
+   "version": "3.5",
+   "key": "30313233343536373839616263646566",
+   "frame": "00006699000000000001000000100000002300000000000000000000000039c05267c3bbf116fd97ec0e3cc6e3afcd9a9ba161236800009966",
+   "unpacked": {
+    "cmd": 16,
+    "payload": "7b2278223a317d"
+   }
+  }
+ ],
+ "tampered": [
+  {
+   "version": "3.3",
+   "position": 0,
+   "frame": "010055aa000003ef0000000700000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1d1c024c20000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya frame"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 5,
+   "frame": "000055aa000103ef0000000700000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1d1c024c20000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 22,
+   "frame": "000055aa000003ef0000000700000037332e33000000010000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1d1c024c20000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 24,
+   "frame": "000055aa000003ef0000000700000037332e33000000000001000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1d1c024c20000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 32,
+   "frame": "000055aa000003ef0000000700000037332e33000000000000000000000000e41f8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1d1c024c20000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 66,
+   "frame": "000055aa000003ef0000000700000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1d1c024c30000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 70,
+   "frame": "000055aa000003ef0000000700000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1d1c024c20000aa54",
+   "unpacked": {
+    "error": "Invalid Tuya footer"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 0,
+   "frame": "010055aa000003f50000000d00000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef12f7eb2150000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya frame"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 5,
+   "frame": "000055aa000103f50000000d00000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef12f7eb2150000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 22,
+   "frame": "000055aa000003f50000000d00000037332e33000000010000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef12f7eb2150000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 24,
+   "frame": "000055aa000003f50000000d00000037332e33000000000001000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef12f7eb2150000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 32,
+   "frame": "000055aa000003f50000000d00000037332e33000000000000000000000000e41f8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef12f7eb2150000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 66,
+   "frame": "000055aa000003f50000000d00000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef12f7eb2140000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.3",
+   "position": 70,
+   "frame": "000055aa000003f50000000d00000037332e33000000000000000000000000e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef12f7eb2150000aa54",
+   "unpacked": {
+    "error": "Invalid Tuya footer"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 0,
+   "frame": "010055aa000003ef0000000700000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef189083bed7b7e5254b3bb694cdec2b995364b0426e3d682d2912b64217eae175d0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya frame"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 5,
+   "frame": "000055aa000103ef0000000700000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef189083bed7b7e5254b3bb694cdec2b995364b0426e3d682d2912b64217eae175d0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 22,
+   "frame": "000055aa000003ef0000000700000044e41e8d13f1d0f51f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef189083bed7b7e5254b3bb694cdec2b995364b0426e3d682d2912b64217eae175d0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 24,
+   "frame": "000055aa000003ef0000000700000044e41e8d13f1d0f41f8f63a42902017352e26b3e550ffa386e2b04faf2aab38ef189083bed7b7e5254b3bb694cdec2b995364b0426e3d682d2912b64217eae175d0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 32,
+   "frame": "000055aa000003ef0000000700000044e41e8d13f1d0f41f8e63a42902017352e36b3e550ffa386e2b04faf2aab38ef189083bed7b7e5254b3bb694cdec2b995364b0426e3d682d2912b64217eae175d0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 79,
+   "frame": "000055aa000003ef0000000700000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef189083bed7b7e5254b3bb694cdec2b995364b0426e3d682d2912b64217eae175c0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 83,
+   "frame": "000055aa000003ef0000000700000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef189083bed7b7e5254b3bb694cdec2b995364b0426e3d682d2912b64217eae175d0000aa54",
+   "unpacked": {
+    "error": "Invalid Tuya footer"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 0,
+   "frame": "010055aa000003f50000000d00000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1fb354f64ae0818a02d8ddc923d201c81b2135eb39617e1cd387fa88309b702ed0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya frame"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 5,
+   "frame": "000055aa000103f50000000d00000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1fb354f64ae0818a02d8ddc923d201c81b2135eb39617e1cd387fa88309b702ed0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 22,
+   "frame": "000055aa000003f50000000d00000044e41e8d13f1d0f51f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1fb354f64ae0818a02d8ddc923d201c81b2135eb39617e1cd387fa88309b702ed0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 24,
+   "frame": "000055aa000003f50000000d00000044e41e8d13f1d0f41f8f63a42902017352e26b3e550ffa386e2b04faf2aab38ef1fb354f64ae0818a02d8ddc923d201c81b2135eb39617e1cd387fa88309b702ed0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 32,
+   "frame": "000055aa000003f50000000d00000044e41e8d13f1d0f41f8e63a42902017352e36b3e550ffa386e2b04faf2aab38ef1fb354f64ae0818a02d8ddc923d201c81b2135eb39617e1cd387fa88309b702ed0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 79,
+   "frame": "000055aa000003f50000000d00000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1fb354f64ae0818a02d8ddc923d201c81b2135eb39617e1cd387fa88309b702ec0000aa55",
+   "unpacked": {
+    "error": "Invalid Tuya signature"
+   }
+  },
+  {
+   "version": "3.4",
+   "position": 83,
+   "frame": "000055aa000003f50000000d00000044e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef1fb354f64ae0818a02d8ddc923d201c81b2135eb39617e1cd387fa88309b702ed0000aa54",
+   "unpacked": {
+    "error": "Invalid Tuya footer"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 0,
+   "frame": "010066990000000003ef000000070000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9f7197de20d7e3da3c74b23f40290aa9500009966",
+   "unpacked": {
+    "error": "Invalid Tuya frame"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 5,
+   "frame": "000066990001000003ef000000070000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9f7197de20d7e3da3c74b23f40290aa9500009966",
+   "unpacked": {
+    "error": "other"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 22,
+   "frame": "000066990000000003ef000000070000002e0102030404060708090a0b0caf760be7b23f172a677138aeff47be8f8be9f7197de20d7e3da3c74b23f40290aa9500009966",
+   "unpacked": {
+    "error": "other"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 24,
+   "frame": "000066990000000003ef000000070000002e0102030405060608090a0b0caf760be7b23f172a677138aeff47be8f8be9f7197de20d7e3da3c74b23f40290aa9500009966",
+   "unpacked": {
+    "error": "other"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 32,
+   "frame": "000066990000000003ef000000070000002e0102030405060708090a0b0caf760ae7b23f172a677138aeff47be8f8be9f7197de20d7e3da3c74b23f40290aa9500009966",
+   "unpacked": {
+    "error": "other"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 63,
+   "frame": "000066990000000003ef000000070000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9f7197de20d7e3da3c74b23f40290aa9400009966",
+   "unpacked": {
+    "error": "other"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 67,
+   "frame": "000066990000000003ef000000070000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9f7197de20d7e3da3c74b23f40290aa9500009967",
+   "unpacked": {
+    "error": "Invalid Tuya footer"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 0,
+   "frame": "010066990000000003f50000000d0000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9d48e2ffd6315ecd34c952f39674dadc300009966",
+   "unpacked": {
+    "error": "Invalid Tuya frame"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 5,
+   "frame": "000066990001000003f50000000d0000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9d48e2ffd6315ecd34c952f39674dadc300009966",
+   "unpacked": {
+    "error": "other"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 22,
+   "frame": "000066990000000003f50000000d0000002e0102030404060708090a0b0caf760be7b23f172a677138aeff47be8f8be9d48e2ffd6315ecd34c952f39674dadc300009966",
+   "unpacked": {
+    "error": "other"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 24,
+   "frame": "000066990000000003f50000000d0000002e0102030405060608090a0b0caf760be7b23f172a677138aeff47be8f8be9d48e2ffd6315ecd34c952f39674dadc300009966",
+   "unpacked": {
+    "error": "other"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 32,
+   "frame": "000066990000000003f50000000d0000002e0102030405060708090a0b0caf760ae7b23f172a677138aeff47be8f8be9d48e2ffd6315ecd34c952f39674dadc300009966",
+   "unpacked": {
+    "error": "other"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 63,
+   "frame": "000066990000000003f50000000d0000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9d48e2ffd6315ecd34c952f39674dadc200009966",
+   "unpacked": {
+    "error": "other"
+   }
+  },
+  {
+   "version": "3.5",
+   "position": 67,
+   "frame": "000066990000000003f50000000d0000002e0102030405060708090a0b0caf760be7b23f172a677138aeff47be8f8be9d48e2ffd6315ecd34c952f39674dadc300009967",
+   "unpacked": {
+    "error": "Invalid Tuya footer"
+   }
+  }
+ ],
+ "truncated": [
+  {
+   "version": "3.3",
+   "frame": "000055aa0000000300000003000000188e64ce873f174dbb2423fcd814580e1566612f0e00",
+   "unpacked": {
+    "error": "Invalid Tuya frame length"
+   }
+  },
+  {
+   "version": "3.3",
+   "frame": "000055aa000003eb0000000300000028e41e8d13f1d0f41f8e63a42902017352e26b3e550ffa386e2b04faf2aab38ef15f981c4300",
+   "unpacked": {
+    "error": "Invalid Tuya frame length"
+   }
+  },
+  {
+   "version": "3.3",
+   "frame": "000055aa000007d3000000030000003877de535dedb6e380460f08137e7f850f9f2e847c85fe9be1a460c4329d9b9b201ff83ae016830c116db0d71f234f2ea81b311b8000",
+   "unpacked": {
+    "error": "Invalid Tuya frame length"
+   }
+  }
+ ],
+ "broadcasts": [
+  {
+   "data": "7b2267774964223a226c696768742d31222c226970223a223139322e3136382e312e3230222c2276657273696f6e223a22332e35227d",
+   "decoded": {
+    "id": "light-1",
+    "ip": "192.168.1.20",
+    "version": "3.5"
+   }
+  },
+  {
+   "data": "0000669900000000000100000013000000520102030405060708090a0b0c79208b9006e51f557ef1437e0e641d17eb24e990a3f33c05849be17e7e1ef1db6bcecc1c5022b7afc45a27010625747772b5b33bed37169830e485e362f94cf558d70a5c2bc500009966",
+   "decoded": {
+    "id": "light-1",
+    "ip": "192.168.1.20",
+    "version": "3.5"
+   }
+  },
+  {
+   "data": "03d65c93b9a3ebc01c43cdf9c4173e52d530e13e85f9de95998ed570e2389b1e4ed283ee08b25115b6295d28af34045f9155c357d4cb58d4fd5e2035b3a999f9",
+   "decoded": {
+    "id": "light-1",
+    "ip": "192.168.15.9",
+    "version": "3.3"
+   }
+  },
+  {
+   "data": "7b2267774964223a226c696768742d31222c226970223a223230332e302e3131332e3130222c2276657273696f6e223a22332e33227d",
+   "decoded": null
+  },
+  {
+   "data": "000055aa000000000000001300000057332e3300000000000000000000000003d65c93b9a3ebc01c43cdf9c4173e52d530e13e85f9de95998ed570e2389b1e4ed283ee08b25115b6295d28af34045f9155c357d4cb58d4fd5e2035b3a999f918714fb10000aa55",
+   "decoded": {
+    "id": "light-1",
+    "ip": "192.168.15.9",
+    "version": "3.3"
+   }
+  },
+  {
+   "data": "000055aa00000000000000130000003e7b2267774964223a226c696768742d31222c226970223a223139322e3136382e31352e39222c2276657273696f6e223a22332e33227d259eb38b0000aa55",
+   "decoded": {
+    "id": "light-1",
+    "ip": "192.168.15.9",
+    "version": "3.3"
+   }
+  },
+  {
+   "data": "000055aa00000000000000130000004c0000000003d65c93b9a3ebc01c43cdf9c4173e52d530e13e85f9de95998ed570e2389b1e4ed283ee08b25115b6295d28af34045f9155c357d4cb58d4fd5e2035b3a999f9117e2e3b0000aa55",
+   "decoded": {
+    "id": "light-1",
+    "ip": "192.168.15.9",
+    "version": "3.3"
+   }
+  },
+  {
+   "data": "000055aa000000000000001300000057332e3300000000000000000000000003d65c93b9a3ebc01c43cdf9c4173e52d530e13e85f9de95998ed570e2389b1e4ed283ee08b25115b6295d28af34045f9155c357d4cb58d4fd5e2035b3a999f918714fb10000aa55",
+   "decoded": {
+    "id": "light-1",
+    "ip": "192.168.15.9",
+    "version": "3.3"
+   }
+  },
+  {
+   "data": "7b226465764964223a226f6e6c792d646576222c226970223a2231302e302e302e37222c2276657273696f6e223a22332e34227d",
+   "decoded": {
+    "id": "only-dev",
+    "ip": "10.0.0.7",
+    "version": "3.4"
+   }
+  },
+  {
+   "data": "7b2267774964223a2267222c226465764964223a2264222c226970223a223137322e31362e342e34222c2276657273696f6e223a22392e39227d",
+   "decoded": {
+    "id": "g",
+    "ip": "172.16.4.4"
+   }
+  },
+  {
+   "data": "7b2267774964223a2267222c226970223a223137322e33322e302e31227d",
+   "decoded": null
+  },
+  {
+   "data": "7b226970223a223139322e3136382e302e32227d",
+   "decoded": null
+  },
+  {
+   "data": "7b2267774964223a2267222c226970223a223139322e3136382e302e32227d000000",
+   "decoded": {
+    "id": "g",
+    "ip": "192.168.0.2"
+   }
+  },
+  {
+   "data": "000000007b2267774964223a2267222c226970223a223139322e3136382e302e33222c2276657273696f6e223a22332e33227d",
+   "decoded": null
+  },
+  {
+   "data": "5d8f13b438af4ef3a311b0584e068e03a080be6e2a42973b955b5ae9dff6ffa5b816c17e1ce5df48ece8db6752da9db94205e063017d8dc93fb07a2662b5b15f",
+   "decoded": {
+    "id": "g",
+    "ip": "192.168.0.4",
+    "version": "3.4"
+   }
+  },
+  {
+   "data": "6e6f74206a736f6e20617420616c6c2c207369787465656e2b",
+   "decoded": null
+  },
+  {
+   "data": "",
+   "decoded": null
+  },
+  {
+   "data": "7b",
+   "decoded": null
+  },
+  {
+   "data": "07070707070707070707070707070707070707070707070707070707070707070707070707070707",
+   "decoded": null
+  }
+ ],
+ "session": {
+  "key": "30313233343536373839616263646566",
+  "localNonce": "30313233343536373839616263646566",
+  "remoteNonce": "66656463626139383736353433323130",
+  "responseHmac": "fb5b26229c20b7ed866706a2fbfae67e3f404bb6abe77ff45063a459a42924a4",
+  "finishHmac": "0de373b876d33f8102b2a67aa43aaa88161b7606292f33f47db3b67fd5e2bf4e",
+  "v34": "6575cf6b37479d9215337ff9767fe786",
+  "v35": "34165bab783422860c0c23b2d48cf7a5"
+ },
+ "lanIps": [
+  {
+   "ip": "10.0.0.1",
+   "lan": true
+  },
+  {
+   "ip": "172.16.0.1",
+   "lan": true
+  },
+  {
+   "ip": "172.31.255.255",
+   "lan": true
+  },
+  {
+   "ip": "172.32.0.1",
+   "lan": false
+  },
+  {
+   "ip": "172.15.0.1",
+   "lan": false
+  },
+  {
+   "ip": "192.168.15.5",
+   "lan": true
+  },
+  {
+   "ip": "192.169.0.1",
+   "lan": false
+  },
+  {
+   "ip": "8.8.8.8",
+   "lan": false
+  },
+  {
+   "ip": "127.0.0.1",
+   "lan": false
+  },
+  {
+   "ip": "192.168.1",
+   "lan": false
+  },
+  {
+   "ip": "192.168.1.256",
+   "lan": false
+  },
+  {
+   "ip": "::1",
+   "lan": false
+  },
+  {
+   "ip": "",
+   "lan": false
+  },
+  {
+   "ip": "192.168.01.1",
+   "lan": false
+  },
+  {
+   "ip": " 192.168.1.1",
+   "lan": false
+  }
+ ]
+}

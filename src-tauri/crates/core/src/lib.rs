@@ -3,3 +3,4 @@
 pub mod applog;
 pub mod placement;
 pub mod store;
+pub mod tuya;
