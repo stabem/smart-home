@@ -101,8 +101,14 @@ pub fn import_once(store: &SetupStore, electron_dirs: &[PathBuf]) -> ImportOutco
     }
     let mut failure = None;
     for dir in electron_dirs {
-        let Ok(setup_enc) = fs::read_to_string(dir.join("setup.enc")) else {
-            continue;
+        let setup_enc = match fs::read_to_string(dir.join("setup.enc")) {
+            Ok(text) => text,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(error) => {
+                // The file is there but this process may not read it: say so instead of "not found".
+                failure = failure.or(Some(format!("setup.enc unreadable: {}", error.kind())));
+                continue;
+            }
         };
         // The key normally sits next to the file; an Electron started another way keeps it in a
         // sibling folder.
@@ -244,6 +250,20 @@ mod tests {
             assert!(matches!(outcome, ImportOutcome::Failed(_)), "{name}: {outcome:?}");
             assert!(!store.exists(), "{name} must not create a setup");
         }
+    }
+
+    #[test]
+    fn a_setup_that_exists_but_cannot_be_read_is_a_failure_not_an_absence() {
+        let root = tempfile::tempdir().unwrap();
+        let dir = electron_dir(root.path(), "smart-home-tray", None, Some(&key()));
+        // A directory in the file's place: it exists, and reading it fails.
+        fs::create_dir(dir.join("setup.enc")).unwrap();
+        let store = SetupStore::new(root.path().join("new"), fake());
+        let outcome = import_once(&store, &[dir]);
+        assert!(
+            matches!(&outcome, ImportOutcome::Failed(why) if why.starts_with("setup.enc unreadable")),
+            "{outcome:?}"
+        );
     }
 
     #[test]
