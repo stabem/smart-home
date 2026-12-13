@@ -67,13 +67,45 @@ pub fn data_dir(roaming: &Path) -> PathBuf {
     roaming.join(APP_IDENTIFIER)
 }
 
+/// `%LOCALAPPDATA%` of the current user.
+pub fn local_dir() -> Option<PathBuf> {
+    let var = if cfg!(windows) {
+        "LOCALAPPDATA"
+    } else {
+        "XDG_CACHE_HOME"
+    };
+    std::env::var_os(var)
+        .filter(|value| !value.is_empty())
+        .map(PathBuf::from)
+}
+
 /// Folders that may hold the Electron build's `setup.enc` and its key, most likely first.
 ///
-/// The key lives in `Local State`. Electron writes that file to the folder named after the app
-/// at the moment encryption is first used, which is `smart-home-tray` when started from the
-/// project folder and can be `Electron` when started as `electron out/main/index.js`.
-pub fn electron_dirs(roaming: &Path) -> Vec<PathBuf> {
-    vec![roaming.join(ELECTRON_APP_NAME), roaming.join("Electron")]
+/// * `%APPDATA%\smart-home-tray` — where an Electron started from Explorer or a shortcut writes.
+/// * `%LOCALAPPDATA%\Packages\<app>\LocalCache\Roaming\smart-home-tray` — Windows gives every
+///   Store-packaged app a private copy of `%APPDATA%`. An Electron started from a terminal inside
+///   such an app (this is how the setup was first saved on the owner's PC) wrote there, and no
+///   program outside that package sees the file under `%APPDATA%`.
+/// * `%APPDATA%\Electron` — key location when started as `electron out/main/index.js`.
+pub fn electron_dirs(roaming: &Path, local: Option<&Path>) -> Vec<PathBuf> {
+    let mut dirs = vec![roaming.join(ELECTRON_APP_NAME)];
+    if let Some(Ok(packages)) = local.map(|local| fs::read_dir(local.join("Packages"))) {
+        let mut private: Vec<PathBuf> = packages
+            .flatten()
+            .map(|package| {
+                package
+                    .path()
+                    .join("LocalCache")
+                    .join("Roaming")
+                    .join(ELECTRON_APP_NAME)
+            })
+            .filter(|dir| dir.is_dir())
+            .collect();
+        private.sort();
+        dirs.extend(private);
+    }
+    dirs.push(roaming.join("Electron"));
+    dirs
 }
 
 /// The setup as saved: a JSON object with at least `homes` and `acs` arrays.
@@ -198,9 +230,29 @@ mod tests {
         let roaming = Path::new("/users/someone/AppData/Roaming");
         assert_eq!(data_dir(roaming), roaming.join("com.stabem.smart-home-tray"));
         assert_eq!(
-            electron_dirs(roaming),
+            electron_dirs(roaming, None),
             [roaming.join("smart-home-tray"), roaming.join("Electron")]
         );
+    }
+
+    #[test]
+    fn finds_the_private_roaming_copies_of_packaged_apps() {
+        let root = tempfile::tempdir().unwrap();
+        let (roaming, local) = (root.path().join("Roaming"), root.path().join("Local"));
+        let private = |package: &str| local.join("Packages").join(package).join("LocalCache").join("Roaming");
+        fs::create_dir_all(private("Vendor_b").join("smart-home-tray")).unwrap();
+        fs::create_dir_all(private("Vendor_a").join("smart-home-tray")).unwrap();
+        fs::create_dir_all(private("Other_c").join("another-app")).unwrap();
+        assert_eq!(
+            electron_dirs(&roaming, Some(&local)),
+            [
+                roaming.join("smart-home-tray"),
+                private("Vendor_a").join("smart-home-tray"),
+                private("Vendor_b").join("smart-home-tray"),
+                roaming.join("Electron"),
+            ]
+        );
+        assert_eq!(electron_dirs(&roaming, Some(&root.path().join("absent"))).len(), 2);
     }
 
     #[test]

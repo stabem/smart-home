@@ -219,6 +219,20 @@ mod tests {
         assert!(store.exists());
     }
 
+    /// The owner's PC: the public folder has only a newer `Local State` (another key); the setup
+    /// and the key that opens it sit in a packaged app's private folder.
+    #[test]
+    fn imports_from_a_private_folder_when_the_public_one_has_only_a_newer_key() {
+        let root = tempfile::tempdir().unwrap();
+        let public = electron_dir(root.path(), "public", None, Some(&[9u8; 32]));
+        let private = electron_dir(root.path(), "private", Some(SETUP_ENC), Some(&key()));
+        let store = SetupStore::new(root.path().join("new"), fake());
+        assert_eq!(
+            import_once(&store, &[public, private.clone()]),
+            ImportOutcome::Imported { from: private }
+        );
+    }
+
     #[test]
     fn no_electron_setup_means_nothing_to_import() {
         let root = tempfile::tempdir().unwrap();

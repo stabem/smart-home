@@ -204,7 +204,7 @@ fn open_store() -> Option<SetupStore> {
     let roaming = store::roaming_dir()?;
     let dir = store::data_dir(&roaming);
     let setup = SetupStore::new(&dir, store::platform_protector());
-    let outcome = store::import_once(&setup, &store::electron_dirs(&roaming));
+    let outcome = store::import_once(&setup, &store::electron_dirs(&roaming, store::local_dir().as_deref()));
     applog::append(&dir, &outcome.describe());
     if outcome == ImportOutcome::AlreadyConfigured {
         let line = match setup.load() {
