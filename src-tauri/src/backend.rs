@@ -14,8 +14,9 @@ use smart_home_core::store::{self, ImportOutcome, SetupStore};
 use smart_home_core::tuya::cloud::SmartLifeCloud;
 use smart_home_core::tuya::lan::LanClient;
 use smart_home_core::tuya::service::{SystemScanner, TuyaService};
-use smart_home_core::{applog, envfile};
+use smart_home_core::{applog, autostart, envfile};
 use tauri::State;
+use tauri_plugin_autostart::ManagerExt;
 
 /// The backend, or why it could not start. The app runs either way; commands report the reason.
 pub struct Backend(Result<HomeController, String>);
@@ -184,14 +185,33 @@ pub async fn save_home_edits(
     backend.home()?.save_home_edits(&assignments, &names, &groups)
 }
 
-/// "Iniciar com o Windows" arrives with the installer (part 6 of the migration).
+/// "Iniciar com o Windows": whether this app is registered to start at login.
 #[tauri::command]
-pub async fn get_launch_at_login() -> Result<bool, String> {
-    Ok(false)
+pub async fn get_launch_at_login(app: tauri::AppHandle) -> Result<bool, String> {
+    app.autolaunch().is_enabled().map_err(|error| error.to_string())
 }
 
+/// Registers or removes this executable. Only an installed copy registers itself, so Windows
+/// never ends up starting a development build or a bare runtime.
 #[tauri::command]
-pub async fn set_launch_at_login(enabled: bool) -> Result<(), String> {
-    let _ = enabled;
-    Err("Iniciar com o Windows ainda não está disponível nesta versão".into())
+pub async fn set_launch_at_login(app: tauri::AppHandle, enabled: bool) -> Result<(), String> {
+    let launcher = app.autolaunch();
+    if !enabled {
+        return launcher.disable().map_err(|error| error.to_string());
+    }
+    let executable = std::env::current_exe().map_err(|_| autostart::NOT_INSTALLED.to_string())?;
+    if !autostart::is_installed_location(&executable) {
+        return Err(autostart::NOT_INSTALLED.into());
+    }
+    launcher.enable().map_err(|error| error.to_string())
+}
+
+/// At start-up: when the switch is on, point the registration at this executable again, so it
+/// follows a reinstall to another folder. A development build leaves the registration alone.
+pub fn refresh_launch_at_login(app: &tauri::AppHandle) {
+    let launcher = app.autolaunch();
+    let installed = std::env::current_exe().is_ok_and(|executable| autostart::is_installed_location(&executable));
+    if installed && launcher.is_enabled().unwrap_or(false) {
+        let _ = launcher.enable();
+    }
 }

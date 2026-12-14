@@ -229,6 +229,14 @@ fn popup_page() -> String {
 
 fn main() {
     tauri::Builder::default()
+        // First, so a second launch stops here and only brings up the running app's popup.
+        .plugin(tauri_plugin_single_instance::init(|app, _arguments, _directory| {
+            show_popup(app)
+        }))
+        .plugin(tauri_plugin_autostart::init(
+            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+            None,
+        ))
         .manage(PopupState::default())
         .invoke_handler(tauri::generate_handler![
             fit_window,
@@ -249,6 +257,7 @@ fn main() {
         .setup(|app| {
             let handle = app.handle().clone();
             app.manage(backend::start());
+            backend::refresh_launch_at_login(&handle);
             build_popup(&handle)?;
             build_tray(&handle)?;
             if capture_mode() {
