@@ -1,5 +1,5 @@
-//! Tuya local protocol frames. Port of `src/main/tuya/protocol.ts`; `tests/tuya_vectors.rs`
-//! checks it byte for byte against frames produced by that TypeScript.
+//! Tuya local protocol frames. `tests/tuya_vectors.rs` checks them byte for byte against frames
+//! produced by the TypeScript implementation this module replaced.
 //!
 //! * 3.3 — `55aa` frame, AES-128-ECB payload, CRC32 trailer.
 //! * 3.4 — `55aa` frame, AES-128-ECB payload, HMAC-SHA256 trailer, negotiated session key.

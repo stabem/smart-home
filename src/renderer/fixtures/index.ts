@@ -1,5 +1,5 @@
 import type { DeviceCommand, Room, SmartHomeApi } from '../../shared/types'
-import { applyLightGroups, suggestLightGroups } from '../../main/light-groups'
+import { applyLightGroups, suggestLightGroups } from '../../shared/light-groups'
 
 const names = ['Entrada', 'Cozinha', 'Mesa de jantar', 'Sala de estar', 'Banheiro', 'Banheiro da suíte', 'Office', 'Quarto']
 const acRooms = new Set(['Sala de estar', 'Office', 'Quarto'])
