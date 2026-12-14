@@ -11,7 +11,6 @@ use smart_home_core::window_fit::{fit_window_height, POPUP_WIDTH};
 use tauri::image::Image;
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
-use tauri::window::{Effect, EffectsBuilder};
 use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 
 const POPUP: &str = "popup";
@@ -123,9 +122,9 @@ fn build_popup(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         .minimizable(false)
         .skip_taskbar(true)
         .always_on_top(true)
-        .transparent(true)
+        // Opaque on purpose: the page paints its own backdrop (#83). The OS acrylic effect is not
+        // drawn reliably on an undecorated window, and whatever was behind showed through.
         .shadow(true)
-        .effects(EffectsBuilder::new().effect(Effect::Acrylic).build())
         .visible(false)
         .build()?;
 
