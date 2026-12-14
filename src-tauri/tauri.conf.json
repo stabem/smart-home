@@ -20,6 +20,9 @@
     "active": true,
     "targets": ["nsis"],
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"],
+    "publisher": "Gabriel Stabelini",
+    "shortDescription": "Luzes e ar-condicionado da casa na bandeja do Windows",
+    "category": "Utility",
     "windows": {
       "nsis": { "installMode": "currentUser", "languages": ["PortugueseBR", "English"] }
     }
