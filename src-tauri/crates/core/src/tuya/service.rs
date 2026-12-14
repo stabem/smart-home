@@ -508,6 +508,7 @@ impl TuyaService {
     pub fn start_background(&self) {
         let spawn = |period: Duration, addresses: bool, weak: Weak<Inner>| {
             tokio::spawn(async move {
+                let mut last_failure = String::new();
                 let mut ticks = tokio::time::interval(period);
                 ticks.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
                 ticks.tick().await;
@@ -517,9 +518,18 @@ impl TuyaService {
                         let service = TuyaService { inner };
                         let session = service.state().session.clone();
                         if let Some(session) = session {
-                            if let Err(error) = service.inner.cloud.refresh_if_needed(&session).await {
-                                service.log_failure("session", None, &error.to_string());
+                            // The same failure every minute is written once.
+                            let failure = service
+                                .inner
+                                .cloud
+                                .refresh_if_needed(&session)
+                                .await
+                                .err()
+                                .map_or(String::new(), |error| error.to_string());
+                            if !failure.is_empty() && failure != last_failure {
+                                service.log_failure("session", None, &failure);
                             }
+                            last_failure = failure;
                         }
                     }
                     ticks.tick().await;

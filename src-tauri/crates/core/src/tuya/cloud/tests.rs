@@ -602,6 +602,53 @@ async fn refreshes_shortly_before_expiry_and_only_once() {
 }
 
 #[tokio::test(start_paused = true)]
+async fn a_refused_refresh_token_is_asked_once_until_a_new_login_replaces_it() {
+    let (cloud, seen) = fake_cloud(|request| {
+        if request.path().ends_with("/old-refresh") {
+            raw(json!({"success": false, "code": 1010, "msg": "token is expired"}))
+        } else {
+            ok(json!({"accessToken": "new-token", "refreshToken": "newer-refresh", "expireTime": 3600}))
+        }
+    });
+    let expired = session();
+    expired.lock().unwrap().refresh_token = "old-refresh".into();
+    expired.lock().unwrap().expires_at = 0;
+    cloud.register_homes(&home(vec![device("one", "dj")]));
+    let first = cloud.refresh_if_needed(&expired).await.unwrap_err();
+    assert!(first.to_string().contains("code=1010"));
+    for _ in 0..3 {
+        assert_eq!(
+            cloud.refresh_if_needed(&expired).await.unwrap_err().to_string(),
+            SESSION_EXPIRED
+        );
+        assert_eq!(
+            cloud.device_status(&expired, "one").await.unwrap_err().to_string(),
+            SESSION_EXPIRED
+        );
+    }
+    assert_eq!(
+        seen.lock().unwrap().len(),
+        1,
+        "the refused token must not be sent again"
+    );
+
+    // A new QR login brings another refresh token: it is tried.
+    expired.lock().unwrap().refresh_token = "fresh-refresh".into();
+    cloud.refresh_if_needed(&expired).await.unwrap();
+    assert_eq!(expired.lock().unwrap().access_token, "new-token");
+}
+
+#[tokio::test(start_paused = true)]
+async fn a_network_failure_during_refresh_is_retried_later() {
+    let (cloud, seen) = fake_cloud(|_| Box::pin(async { Err("network".to_string()) }));
+    let expired = session();
+    expired.lock().unwrap().expires_at = 0;
+    assert!(cloud.refresh_if_needed(&expired).await.is_err());
+    assert!(cloud.refresh_if_needed(&expired).await.is_err());
+    assert_eq!(seen.lock().unwrap().len(), 2);
+}
+
+#[tokio::test(start_paused = true)]
 async fn a_refresh_answer_without_a_future_expiry_is_refused() {
     let (cloud, _) = fake_cloud(|_| ok(json!({"accessToken": "a", "refreshToken": "r", "expireTime": 0})));
     let due = session();

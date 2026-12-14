@@ -27,6 +27,8 @@ const RATE_LIMIT_CODE: &str = "-9999999";
 const STATUS_TTL_MS: i64 = 10_000;
 /// Refresh the session this long before it expires.
 const REFRESH_MARGIN_MS: i64 = 5 * 60_000;
+/// Returned once the cloud has refused the refresh token: only a new QR login helps.
+pub const SESSION_EXPIRED: &str = "Smart Life session expired: scan the QR code again";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum CloudError {
@@ -227,6 +229,8 @@ struct Inner {
     entropy: Entropy,
     state: Mutex<State>,
     refresh_gate: AsyncMutex<()>,
+    /// Refresh token the cloud has refused: asking again cannot work until a new login.
+    refused_refresh: Mutex<Option<String>>,
     session_changed: Mutex<Option<Box<dyn Fn() + Send + Sync>>>,
 }
 
@@ -325,6 +329,7 @@ impl SmartLifeCloud {
                 entropy,
                 state: Mutex::default(),
                 refresh_gate: AsyncMutex::new(()),
+                refused_refresh: Mutex::new(None),
                 session_changed: Mutex::new(None),
             }),
         }
@@ -569,8 +574,20 @@ impl SmartLifeCloud {
             return Ok(());
         }
         let refresh_token = session.lock().unwrap().refresh_token.clone();
+        if self.inner.refused_refresh.lock().unwrap().as_deref() == Some(refresh_token.as_str()) {
+            return Err(CloudError::message(SESSION_EXPIRED));
+        }
         let path = format!("/v1.0/m/token/{}", crypto::encode_uri_component(&refresh_token));
-        let result = self.signed_request(session, &path, None, None, None).await?;
+        let result = match self.signed_request(session, &path, None, None, None).await {
+            Ok(result) => result,
+            Err(error) => {
+                // A rejection (not a rate limit, not a dead network) is final for this token.
+                if matches!(&error, CloudError::Message(text) if text.contains("rejected code=")) {
+                    *self.inner.refused_refresh.lock().unwrap() = Some(refresh_token);
+                }
+                return Err(error);
+            }
+        };
         let result = record(&result)?;
         let access_token = text(result.get("accessToken"))?.to_string();
         let refresh_token = text(result.get("refreshToken"))?.to_string();
