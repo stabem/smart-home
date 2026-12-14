@@ -71,10 +71,57 @@ pub struct LightPatch {
     pub color: Option<String>,
 }
 
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AcState {
+    pub on: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub current_temperature: Option<f64>,
+    pub target_temperature: f64,
+    /// Display name: Resfriar, Seco, Ventilar, Auto, Aquecer or "Outro modo".
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mode: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fan: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub turbo: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub power_save: Option<bool>,
+    pub online: bool,
+    /// ISO 8601, UTC.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
+}
+
+impl AcState {
+    /// Shown for an air conditioner that could not be read.
+    pub fn offline() -> Self {
+        Self {
+            target_temperature: 23.0,
+            ..Self::default()
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct AirConditioner {
+    pub id: String,
+    pub name: String,
+    pub state: AcState,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn an_offline_air_conditioner_serializes_like_the_typescript_default() {
+        assert_eq!(
+            serde_json::to_value(AcState::offline()).unwrap(),
+            json!({"on": false, "targetTemperature": 23.0, "online": false})
+        );
+    }
 
     #[test]
     fn light_state_serializes_like_the_typescript_objects() {

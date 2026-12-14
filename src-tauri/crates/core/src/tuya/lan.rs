@@ -3,9 +3,7 @@
 //! handshake, one command, one reply, 1.5 s in total.
 
 use std::fmt;
-use std::future::Future;
 use std::io;
-use std::pin::Pin;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
@@ -71,7 +69,7 @@ impl From<io::Error> for LanError {
 pub trait Stream: AsyncRead + AsyncWrite + Unpin + Send {}
 impl<T: AsyncRead + AsyncWrite + Unpin + Send> Stream for T {}
 
-pub type BoxFuture<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
+pub use crate::http::BoxFuture;
 
 /// Opens the byte stream to a device. Tests pass an in-memory pipe.
 pub trait Connector: Send + Sync {
@@ -290,7 +288,7 @@ mod tests {
         fn device<F, Fut>(script: F) -> Self
         where
             F: Fn(DuplexStream) -> Fut + Send + Sync + 'static,
-            Fut: Future<Output = ()> + Send + 'static,
+            Fut: std::future::Future<Output = ()> + Send + 'static,
         {
             let script: Script = Arc::new(move |stream| Box::pin(script(stream)));
             Self {
