@@ -19,6 +19,8 @@ if (!window.api && insideTauri()) window.api = createTauriApi()
 
 const fixture = new URLSearchParams(location.search).get('fixture')
 if (fixture === 'house' || fixture === 'house10' || fixture === 'empty' || !window.api) document.body.classList.add('fixtureMode')
+// The real window is opaque and paints the same wallpaper the fixture shows (#83).
+else document.body.classList.add('windowBackdrop')
 const api = fixture === 'house' || fixture === 'house10' || fixture === 'empty'
   ? createFixtureApi(fixture)
   : window.api ?? createFixtureApi('house')

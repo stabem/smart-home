@@ -41,14 +41,14 @@ body {
   color: var(--ink);
   background: transparent;
 }
-body.fixtureMode {
+body.fixtureMode, body.windowBackdrop {
   background:
     radial-gradient(circle at 14% 86%, #e7ad91 0, transparent 45%),
     radial-gradient(circle at 89% 9%, #8fbaca 0, transparent 49%),
     linear-gradient(135deg, #e5b3ae, #c2d2dd 60%, #a3b8d7);
 }
 @media (prefers-color-scheme: dark) {
-  body.fixtureMode {
+  body.fixtureMode, body.windowBackdrop {
     background:
       radial-gradient(circle at 12% 82%, #a65b48 0, transparent 45%),
       radial-gradient(circle at 91% 13%, #456b94 0, transparent 52%),
@@ -88,6 +88,8 @@ button:focus-visible, input:focus-visible, select:focus-visible,
   -webkit-backdrop-filter: blur(44px) saturate(1.45);
   scrollbar-width: none;
 }
+/* The window's own corners are the sheet's corners. */
+body.windowBackdrop .shell { border-radius: 0; }
 .shell::-webkit-scrollbar, .editContent::-webkit-scrollbar { display: none; }
 .homeScreen { overflow-y: auto; overflow-x: hidden; }
 @media (prefers-reduced-transparency: reduce) {
