@@ -1,12 +1,13 @@
 // No console window in release builds on Windows.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod backend;
+
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use smart_home_core::placement::{popup_position, Rect};
-use smart_home_core::store::{self, SetupStore};
-use smart_home_core::{applog, store::ImportOutcome};
+use smart_home_core::window_fit::{fit_window_height, POPUP_WIDTH};
 use tauri::image::Image;
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
@@ -14,7 +15,6 @@ use tauri::window::{Effect, EffectsBuilder};
 use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 
 const POPUP: &str = "popup";
-const POPUP_WIDTH: f64 = 420.0;
 const POPUP_HEIGHT: f64 = 640.0;
 /// A click on the tray icon first takes focus away from the popup, which hides it. Without this
 /// window the same click would then open it again.
@@ -114,8 +114,7 @@ fn toggle_popup(app: &AppHandle) {
 }
 
 fn build_popup(app: &AppHandle) -> tauri::Result<WebviewWindow> {
-    // Fixture data until the device backend lands (issue #69 is the shell only).
-    let popup = WebviewWindowBuilder::new(app, POPUP, WebviewUrl::App("index.html?fixture=house".into()))
+    let popup = WebviewWindowBuilder::new(app, POPUP, WebviewUrl::App(popup_page().into()))
         .title("Casa")
         .inner_size(POPUP_WIDTH, POPUP_HEIGHT)
         .decorations(false)
@@ -198,32 +197,58 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     Ok(())
 }
 
-/// Opens the store in its one fixed folder and, on the first run, takes over the Electron setup.
-/// Whatever happens here, the app starts: the worst case is the first-setup screen.
-fn open_store() -> Option<SetupStore> {
-    let roaming = store::roaming_dir()?;
-    let dir = store::data_dir(&roaming);
-    let setup = SetupStore::new(&dir, store::platform_protector());
-    let outcome = store::import_once(&setup, &store::electron_dirs(&roaming, store::local_dir().as_deref()));
-    applog::append(&dir, &outcome.describe());
-    if outcome == ImportOutcome::AlreadyConfigured {
-        let line = match setup.load() {
-            Ok(Some(_)) => "setup: loaded".to_string(),
-            Ok(None) => "setup: none".to_string(),
-            Err(error) => format!("setup: unreadable ({error})"),
-        };
-        applog::append(&dir, &line);
+/// The renderer reports its content height; the popup grows to fit, within the work area.
+#[tauri::command]
+fn fit_window(app: AppHandle, content_height: f64) {
+    let Some(popup) = app.get_webview_window(POPUP) else {
+        return;
+    };
+    let scale = popup.scale_factor().unwrap_or(1.0);
+    let work_area_height = popup.current_monitor().ok().flatten().map_or(f64::INFINITY, |monitor| {
+        f64::from(monitor.work_area().size.height) / scale
+    });
+    let height = fit_window_height(content_height, work_area_height);
+    let current = popup
+        .inner_size()
+        .map(|size| f64::from(size.height) / scale)
+        .unwrap_or(0.0);
+    if (current - height).abs() >= 1.0 {
+        let _ = popup.set_size(tauri::LogicalSize::new(POPUP_WIDTH, height));
+        place_popup(&app, &popup);
     }
-    Some(setup)
+}
+
+/// Which page the popup loads: the real house, or fixture data for screenshots
+/// (`SMART_HOME_FIXTURE=house`, `house10` or `empty`).
+fn popup_page() -> String {
+    match std::env::var("SMART_HOME_FIXTURE").as_deref() {
+        Ok(fixture @ ("house" | "house10" | "empty")) => format!("index.html?fixture={fixture}"),
+        _ => "index.html".to_string(),
+    }
 }
 
 fn main() {
-    // Held for the device backend that the next parts of the migration add.
-    let _store = open_store();
     tauri::Builder::default()
         .manage(PopupState::default())
+        .invoke_handler(tauri::generate_handler![
+            fit_window,
+            backend::get_rooms,
+            backend::send_command,
+            backend::get_launch_at_login,
+            backend::set_launch_at_login,
+            backend::get_setup_status,
+            backend::begin_smart_life_login,
+            backend::reconnect_smart_life,
+            backend::discover_devices,
+            backend::save_setup,
+            backend::set_sync_guard,
+            backend::get_group_setup,
+            backend::save_light_groups,
+            backend::save_home_edits,
+        ])
         .setup(|app| {
             let handle = app.handle().clone();
+            app.manage(backend::start());
             build_popup(&handle)?;
             build_tray(&handle)?;
             if capture_mode() {
