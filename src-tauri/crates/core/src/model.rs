@@ -110,6 +110,51 @@ pub struct AirConditioner {
     pub state: AcState,
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Light {
+    pub id: String,
+    pub name: String,
+    /// A switch gang: on and off only.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub switch_only: bool,
+    /// Present on a group: the lights it drives together.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub member_ids: Option<Vec<String>>,
+    /// Names of the members the last group command did not reach.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub partial_failure: Option<Vec<String>>,
+    pub state: LightState,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LightGroup {
+    pub id: String,
+    pub room_id: String,
+    pub name: String,
+    pub member_ids: Vec<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Room {
+    pub id: String,
+    pub name: String,
+    pub lights: Vec<Light>,
+    pub acs: Vec<AirConditioner>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SetupStatus {
+    pub configured: bool,
+    pub lg_token_configured: bool,
+    pub tuya_keys_configured: bool,
+    pub smart_life_user_code_configured: bool,
+    pub smart_life_connected: bool,
+    pub sync_guard: bool,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
