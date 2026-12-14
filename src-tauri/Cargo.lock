@@ -3004,6 +3004,8 @@ dependencies = [
 name = "smart-home-tray"
 version = "0.1.0"
 dependencies = [
+ "serde",
+ "serde_json",
  "smart-home-core",
  "tauri",
  "tauri-build",
