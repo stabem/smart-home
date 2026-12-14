@@ -5,6 +5,8 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use smart_home_core::placement::{popup_position, Rect};
+use smart_home_core::store::{self, SetupStore};
+use smart_home_core::{applog, store::ImportOutcome};
 use tauri::image::Image;
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
@@ -196,7 +198,28 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     Ok(())
 }
 
+/// Opens the store in its one fixed folder and, on the first run, takes over the Electron setup.
+/// Whatever happens here, the app starts: the worst case is the first-setup screen.
+fn open_store() -> Option<SetupStore> {
+    let roaming = store::roaming_dir()?;
+    let dir = store::data_dir(&roaming);
+    let setup = SetupStore::new(&dir, store::platform_protector());
+    let outcome = store::import_once(&setup, &store::electron_dirs(&roaming, store::local_dir().as_deref()));
+    applog::append(&dir, &outcome.describe());
+    if outcome == ImportOutcome::AlreadyConfigured {
+        let line = match setup.load() {
+            Ok(Some(_)) => "setup: loaded".to_string(),
+            Ok(None) => "setup: none".to_string(),
+            Err(error) => format!("setup: unreadable ({error})"),
+        };
+        applog::append(&dir, &line);
+    }
+    Some(setup)
+}
+
 fn main() {
+    // Held for the device backend that the next parts of the migration add.
+    let _store = open_store();
     tauri::Builder::default()
         .manage(PopupState::default())
         .setup(|app| {
