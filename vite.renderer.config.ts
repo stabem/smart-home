@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 
 export default defineConfig({
   root: resolve('src/renderer'),
-  // Relative asset URLs: the same bundle is served by Tauri and opened by Electron from disk.
+  // Relative asset URLs, so the bundle does not depend on where it is served from.
   base: './',
   build: { outDir: resolve('dist'), emptyOutDir: true }
 })

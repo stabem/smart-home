@@ -7,7 +7,7 @@ import type { LightGroup, SmartHomeApi } from '../shared/types'
 const group: LightGroup = { id: 'g1', roomId: 'room-7', name: 'Trilho', memberIds: ['a', 'b'] }
 
 describe('Tauri window.api adapter', () => {
-  it('keeps every method name of the preload contract', () => {
+  it('keeps every method name of the window.api contract', () => {
     const names: (keyof SmartHomeApi)[] = [
       'fitWindow', 'getRooms', 'sendCommand', 'getLaunchAtLogin', 'setLaunchAtLogin', 'getSetupStatus',
       'beginSmartLifeLogin', 'reconnectSmartLife', 'discoverDevices', 'saveSetup', 'setSyncGuard',

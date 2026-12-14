@@ -43,8 +43,9 @@ house, without opening a phone app and without unlinking anything from Smart Lif
 Screens: tray popup (room list), room screen, setup screen.
 
 ## Risks
-- Secrets: LG PAT, Smart Life session, device local keys. Kept in `.env` and an OS-encrypted store
-  (Electron `safeStorage`); never committed, never logged.
+- Secrets: LG PAT, Smart Life session, device local keys. Kept in an OS-encrypted store (Windows
+  DPAPI, `%APPDATA%\com.stabem.smart-home-tray\setup.dat`), optionally seeded from `.env`; never
+  committed, never logged.
 - Wrong command to AC is reversible (user can switch it back). No money, no personal data.
 - Device on unreachable IP → show "offline", never hang the UI.
 
@@ -52,8 +53,8 @@ Screens: tray popup (room list), room screen, setup screen.
 Scenes, schedules, voice, phone/remote access, non-Tuya/non-LG devices, multi-user.
 
 ## Stack
-Electron + TypeScript, Tuya local protocol client, LG ThinQ Connect REST.
-Runs at Windows login, tray only (no taskbar window), all child processes hidden.
+Tauri 2: a Rust backend (Tuya local protocol client, Smart Life cloud, LG ThinQ Connect REST) and a
+React + TypeScript renderer. Runs at Windows login, tray only (no taskbar window), no console window.
 
 ## v1 done
 Journeys 1, 2 (on/off + brightness), 3 (power + temperature) and 4 pass on the real house.

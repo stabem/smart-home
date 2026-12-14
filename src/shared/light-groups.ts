@@ -1,4 +1,4 @@
-import type { Light, LightGroup, LightState, Room } from '../shared/types'
+import type { Light, LightGroup, LightState, Room } from './types'
 
 export function suggestLightGroups(rooms: Room[]): LightGroup[] {
   return rooms.flatMap(room => {

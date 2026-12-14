@@ -1,5 +1,6 @@
-//! The Rust protocol against `tests/data/tuya_vectors.json`, written by
-//! `scripts/gen-tuya-vectors.ts` from the TypeScript implementation it replaces.
+//! The Rust protocol against `tests/data/tuya_vectors.json`. The vectors were written from the
+//! TypeScript implementation this crate replaced (`src/main/tuya/protocol.ts`, removed in #81) and
+//! are frozen: they are the reference, not something to regenerate.
 
 use serde_json::Value;
 use smart_home_core::tuya::protocol::{

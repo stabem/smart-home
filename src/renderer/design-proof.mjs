@@ -106,20 +106,20 @@ try {
     assert.deepEqual(errors, [], `${theme}: browser errors`)
     await context.close()
   }
-  const electronContext = await browser.newContext({ viewport: { width: 420, height: 640 } })
-  const electronPage = await electronContext.newPage()
-  await electronPage.addInitScript(() => {
+  const desktopContext = await browser.newContext({ viewport: { width: 420, height: 640 } })
+  const desktopPage = await desktopContext.newPage()
+  await desktopPage.addInitScript(() => {
     globalThis.window.api = {
       getRooms: async () => [],
       getSetupStatus: async () => ({ configured: true, smartLifeConnected: true }),
       getLaunchAtLogin: async () => false
     }
   })
-  await electronPage.goto(base)
-  await electronPage.getByRole('heading', { name: 'Casa' }).waitFor()
-  const electronBackground = await electronPage.locator('body').evaluate(element => ({ color: globalThis.getComputedStyle(element).backgroundColor, image: globalThis.getComputedStyle(element).backgroundImage }))
-  assert.deepEqual(electronBackground, { color: 'rgba(0, 0, 0, 0)', image: 'none' }, 'Electron body stays transparent')
-  await electronContext.close()
+  await desktopPage.goto(base)
+  await desktopPage.getByRole('heading', { name: 'Casa' }).waitFor()
+  const desktopBackground = await desktopPage.locator('body').evaluate(element => ({ color: globalThis.getComputedStyle(element).backgroundColor, image: globalThis.getComputedStyle(element).backgroundImage }))
+  assert.deepEqual(desktopBackground, { color: 'rgba(0, 0, 0, 0)', image: 'none' }, 'Desktop window body stays transparent')
+  await desktopContext.close()
   const idleContext = await browser.newContext({ reducedMotion: 'no-preference' })
   const idlePage = await idleContext.newPage()
   await idlePage.goto(`${base}/?fixture=house`)

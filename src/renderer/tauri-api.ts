@@ -10,7 +10,7 @@ export function insideTauri(): boolean {
 
 /**
  * `window.api` for the Tauri shell. Method names are the IPC contract the renderer was written
- * against (formerly `src/preload/index.ts`); each one maps to the Rust command of the same name
+ * against (`SmartHomeApi` in `src/shared/types.ts`); each one maps to the Rust command of the same name
  * in snake_case. A command that fails rejects with an `Error` carrying the backend's own message.
  */
 export function createTauriApi(call: Invoke = invoke): SmartHomeApi {

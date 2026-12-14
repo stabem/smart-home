@@ -4,7 +4,7 @@ The tray uses the visual language of macOS Control Center: one frosted sheet ove
 
 ## Window and type
 
-- The popup is 420 × 640 px. The browser fixture draws a soft wallpaper gradient behind it so the glass can be judged. The real Electron window keeps a transparent body so Windows acrylic remains visible.
+- The popup is 420 × 640 px. The browser fixture draws a soft wallpaper gradient behind it so the glass can be judged. The real desktop window keeps a transparent body so Windows acrylic remains visible.
 - Dark glass is `rgba(30,30,32,.62)`; light glass is `rgba(245,245,250,.72)`. It has a 0.5 px inner white stroke (18% dark, 12% light), a 24 px radius, and no outer border. Reduced transparency uses an opaque sheet.
 - Use system UI type, with SF Pro where available and Segoe UI on Windows. Text is compact and tabular numbers keep temperatures stable.
 - Modules use a 16 px radius, 8 px gaps, quiet translucent fill, and no decorative borders. Interactive elements have visible keyboard focus.
