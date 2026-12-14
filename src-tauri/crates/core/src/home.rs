@@ -1432,10 +1432,16 @@ impl HomeController {
             .collect();
         let members = self.lan_first(members);
         let results = self.drive_members(&members, patch).await;
+        let no_power = |result: &std::result::Result<LightState, String>| {
+            result.as_ref().is_err_and(|error| error == "Sem energia")
+        };
+        // A bulb without power is not a failure while another member answers (#85).
+        let some_alive = !results.iter().all(no_power);
         let failed: Vec<String> = members
             .iter()
             .zip(&results)
             .filter(|(_, result)| !result.as_ref().is_ok_and(|state| state.online))
+            .filter(|(_, result)| !(some_alive && no_power(result)))
             .map(|(member, _)| member.name.clone())
             .collect();
         let updated = {

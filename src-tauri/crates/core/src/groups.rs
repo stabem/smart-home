@@ -101,9 +101,10 @@ pub fn apply_light_groups(rooms: &mut [Room], groups: &[LightGroup], failures: &
             if members.len() != group.member_ids.len() || members.is_empty() {
                 continue;
             }
+            // One dead bulb does not take the rest of the group with it (#85).
             let powerless = members
                 .iter()
-                .any(|light| light.state.reason.as_deref() == Some(NO_POWER));
+                .all(|light| light.state.reason.as_deref() == Some(NO_POWER));
             let shown = members.iter().find(|light| light.state.online).unwrap_or(&members[0]);
             let mut state = LightState {
                 on: !powerless && members.iter().any(|light| light.state.online && light.state.on),
@@ -234,15 +235,32 @@ mod tests {
     }
 
     #[test]
-    fn one_member_without_power_marks_the_whole_group() {
+    fn one_member_without_power_leaves_the_rest_of_the_group_usable() {
         let mut rooms = office();
         rooms[0].lights[1].state = LightState::lit(true);
         rooms[0].lights[4].state = LightState::no_power();
         apply_light_groups(&mut rooms, &[track()], &HashMap::new());
         let state = &rooms[0].lights[1].state;
+        assert!(state.on && state.online);
+        assert_eq!(state.reason, None);
+        assert_eq!(rooms[0].lights[1].partial_failure, None);
+    }
+
+    #[test]
+    fn a_group_with_every_member_without_power_has_no_power() {
+        let mut rooms = office();
+        let track = track();
+        for light in rooms[0]
+            .lights
+            .iter_mut()
+            .filter(|light| track.member_ids.contains(&light.id))
+        {
+            light.state = LightState::no_power();
+        }
+        apply_light_groups(&mut rooms, &[track], &HashMap::new());
+        let state = &rooms[0].lights[1].state;
         assert!(!state.on && !state.online);
         assert_eq!(state.reason.as_deref(), Some(NO_POWER));
-        assert_eq!(rooms[0].lights[1].partial_failure, None);
     }
 
     #[test]

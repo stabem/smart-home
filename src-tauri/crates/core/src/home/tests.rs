@@ -534,15 +534,13 @@ async fn names_failed_members_and_reapplies_the_last_command_after_drift() {
 }
 
 #[tokio::test(start_paused = true)]
-async fn an_offline_track_is_shown_without_power_and_its_dead_member_is_never_synced() {
+async fn a_dead_member_does_not_stop_its_track_and_is_never_retried_or_synced() {
     let h = harness(Some(setup(track_homes())));
     h.lights.script("bulb-1", vec![Ok(LightState::no_power())]);
-    let error = h
-        .home
+    h.home
         .command(&json!({"kind": "light.power", "deviceId": TRACK, "on": true}))
         .await
-        .unwrap_err();
-    assert_eq!(error, "Sem energia: Office_1");
+        .expect("the members that answer are enough");
     assert_eq!(
         h.lights.set_ids().iter().filter(|id| *id == "bulb-1").count(),
         1,
@@ -552,6 +550,26 @@ async fn an_offline_track_is_shown_without_power_and_its_dead_member_is_never_sy
     let before = h.lights.sets().len();
     let rooms = h.home.rooms().await.unwrap();
     assert_eq!(h.lights.sets().len(), before);
+    let track = light(&rooms, TRACK);
+    assert!(track.state.on && track.state.online);
+    assert_eq!(track.state.reason, None);
+    assert_eq!(track.partial_failure.as_deref(), Some(&[][..]));
+}
+
+#[tokio::test(start_paused = true)]
+async fn a_track_with_every_member_dead_is_shown_without_power() {
+    let h = harness(Some(setup(track_homes())));
+    for n in 1..=4 {
+        h.lights.script(&format!("bulb-{n}"), vec![Ok(LightState::no_power())]);
+        h.lights.show(&format!("bulb-{n}"), LightState::no_power());
+    }
+    let error = h
+        .home
+        .command(&json!({"kind": "light.power", "deviceId": TRACK, "on": true}))
+        .await
+        .unwrap_err();
+    assert!(error.starts_with("Sem energia: Office_1"), "{error}");
+    let rooms = h.home.rooms().await.unwrap();
     let track = light(&rooms, TRACK);
     assert!(!track.state.on && !track.state.online);
     assert_eq!(track.state.reason.as_deref(), Some(NO_POWER));
