@@ -26,6 +26,8 @@ use crate::tuya::cloud::{
 use crate::tuya::service::{confirms, TuyaService};
 
 /// Right after LG said OFF, a read saying ON is probably stale.
+/// A command that has not ended by then is reported as failed instead of hanging the popup.
+const COMMAND_LIMIT: Duration = Duration::from_millis(45_000);
 const STALE_WINDOW: Duration = Duration::from_millis(15_000);
 /// Safety cap only: the confirmation loop releases the marker itself.
 const PENDING_ON: Duration = Duration::from_millis(90_000);
@@ -1024,6 +1026,14 @@ impl HomeController {
             async move { controller.ac_state(&id).await }
         });
         let (light_states, ac_states) = tokio::join!(Self::all(lights), Self::all(acs));
+        let count = |test: fn(&LightState) -> bool| light_states.iter().filter(|state| test(state)).count();
+        (self.inner.log)(&format!(
+            "rooms lights={} online={} stale={} no_power={}",
+            light_states.len(),
+            count(|state| state.online),
+            count(|state| state.stale),
+            count(|state| state.reason.is_some()),
+        ));
         let mut light_states: HashMap<String, LightState> = light_ids.into_iter().zip(light_states).collect();
         let mut ac_states: HashMap<String, Option<AcState>> = ac_ids.into_iter().zip(ac_states).collect();
         for room in &mut rooms {
@@ -1346,6 +1356,32 @@ impl HomeController {
     /// Runs a command from the renderer. `Ok(None)` for lights and groups, an outcome for an air
     /// conditioner.
     pub async fn command(&self, command: &Value) -> Result<Option<AcOutcome>> {
+        // Every command leaves its start and its end in the log; one that never ends is cut off.
+        let text = |name: &str| command.get(name).and_then(Value::as_str).unwrap_or("?");
+        let label = format!(
+            "kind={} id={}",
+            text("kind"),
+            text("deviceId").chars().take(6).collect::<String>()
+        );
+        (self.inner.log)(&format!("command {label} start"));
+        let started = Instant::now();
+        let result = match tokio::time::timeout(COMMAND_LIMIT, self.run_command(command)).await {
+            Ok(result) => result,
+            Err(_) => Err("Dispositivo não respondeu a tempo".to_string()),
+        };
+        let outcome = match &result {
+            Ok(Some(ac)) if !ac.ok => format!("refused {}", ac.error.as_deref().unwrap_or("")),
+            Ok(_) => "ok".to_string(),
+            Err(error) => format!("failed {error}"),
+        };
+        (self.inner.log)(&format!(
+            "command {label} {outcome} ms={}",
+            started.elapsed().as_millis()
+        ));
+        result
+    }
+
+    async fn run_command(&self, command: &Value) -> Result<Option<AcOutcome>> {
         let command = parse_command(command).ok_or("Invalid device command")?;
         let saved = self
             .state()
