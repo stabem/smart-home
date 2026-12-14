@@ -9,6 +9,7 @@ use serde_json::json;
 use tokio::sync::Notify;
 
 use super::*;
+use crate::http::BoxFuture;
 
 thread_local! {
     /// Wall clock of the test; each test runs on its own thread.

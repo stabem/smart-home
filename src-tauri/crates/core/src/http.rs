@@ -1,10 +1,29 @@
-//! The real HTTPS transport: TLS only, eight seconds per request.
+//! HTTPS as the cloud clients see it: a trait, so tests script the answers, and the real client.
 
+use std::future::Future;
+use std::pin::Pin;
 use std::time::Duration;
 
-use super::{Http, HttpRequest, HttpResponse};
-use crate::tuya::lan::BoxFuture;
+pub type BoxFuture<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
 
+pub struct HttpRequest {
+    pub method: &'static str,
+    pub url: String,
+    pub headers: Vec<(String, String)>,
+    pub body: Option<String>,
+}
+
+pub struct HttpResponse {
+    pub status: u16,
+    pub body: String,
+}
+
+pub trait Http: Send + Sync {
+    /// `Err` is a transport failure (no network, timeout). Its text must not contain the request.
+    fn send(&self, request: HttpRequest) -> BoxFuture<'_, Result<HttpResponse, String>>;
+}
+
+/// The real transport: TLS only, eight seconds per request.
 const TIMEOUT: Duration = Duration::from_secs(8);
 
 pub struct HttpsClient(reqwest::Client);

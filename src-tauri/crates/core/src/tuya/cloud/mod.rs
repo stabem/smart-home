@@ -3,7 +3,6 @@
 //! "nothing older than the command may confirm it", commands and home discovery.
 
 mod crypto;
-mod https;
 mod queue;
 
 use std::collections::{BTreeMap, HashMap};
@@ -15,8 +14,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 use tokio::sync::{watch, Mutex as AsyncMutex};
 
-use super::lan::BoxFuture;
-pub use https::HttpsClient;
+pub use crate::http::{Http, HttpRequest, HttpResponse, HttpsClient};
 pub use queue::{Lane, RequestQueue};
 
 const LOGIN_URL: &str = "https://apigw.iotbing.com";
@@ -137,24 +135,6 @@ pub struct Command {
 }
 
 pub type Status = Map<String, Value>;
-
-pub struct HttpRequest {
-    pub method: &'static str,
-    pub url: String,
-    pub headers: Vec<(String, String)>,
-    pub body: Option<String>,
-}
-
-pub struct HttpResponse {
-    pub status: u16,
-    pub body: String,
-}
-
-/// The HTTPS transport. The app supplies a real client; tests script the answers.
-pub trait Http: Send + Sync {
-    /// `Err` is a transport failure (no network, timeout). Its text must not contain the request.
-    fn send(&self, request: HttpRequest) -> BoxFuture<'_, std::result::Result<HttpResponse, String>>;
-}
 
 /// Sources of time and randomness, replaceable in tests.
 #[derive(Clone, Copy)]
