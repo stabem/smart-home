@@ -200,6 +200,30 @@ pub struct Discovery {
 }
 
 impl Discovery {
+    /// One line saying what the scan could open and what it heard.
+    pub fn summary(&self) -> String {
+        let ports = |open: bool| {
+            let list: Vec<String> = UDP_PORTS
+                .iter()
+                .zip(self.bound)
+                .filter(|(_, bound)| *bound == open)
+                .map(|(port, _)| port.to_string())
+                .collect();
+            if list.is_empty() {
+                "none".to_string()
+            } else {
+                list.join(",")
+            }
+        };
+        format!(
+            "Tuya discovery: listening={} closed={} packets={} devices={}",
+            ports(true),
+            ports(false),
+            self.packets,
+            self.found.len()
+        )
+    }
+
     /// Lines for the log when the scan could not hear the network.
     pub fn warnings(&self) -> Vec<String> {
         let mut lines: Vec<String> = self
@@ -313,6 +337,31 @@ pub async fn discover_lan(duration: Duration, binder: &dyn UdpBinder, interfaces
 #[cfg(test)]
 mod tests {
     use std::collections::VecDeque;
+
+    #[test]
+    fn the_summary_names_open_and_closed_ports_and_what_was_heard() {
+        let mut scan = Discovery {
+            bound: [true, false, true],
+            packets: 4,
+            ..Discovery::default()
+        };
+        scan.found.insert(
+            "one".into(),
+            LanAddress {
+                id: "one".into(),
+                ip: "192.168.0.9".into(),
+                version: None,
+            },
+        );
+        assert_eq!(
+            scan.summary(),
+            "Tuya discovery: listening=6666,7000 closed=6667 packets=4 devices=1"
+        );
+        assert_eq!(
+            Discovery::default().summary(),
+            "Tuya discovery: listening=none closed=6666,6667,7000 packets=0 devices=0"
+        );
+    }
 
     use super::super::protocol::unpack_frame;
     use super::*;

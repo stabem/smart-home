@@ -129,6 +129,7 @@ impl Scanner for SystemScanner {
     fn scan(&self) -> BoxFuture<'_, HashMap<String, LanAddress>> {
         Box::pin(async move {
             let scan = discover_lan(DEFAULT_SCAN, &SystemUdp, &system_interfaces()).await;
+            (self.log)(&scan.summary());
             for line in scan.warnings() {
                 (self.log)(&line);
             }
