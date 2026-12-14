@@ -2,6 +2,7 @@
 
 pub mod applog;
 pub mod groups;
+pub mod home;
 pub mod house;
 pub mod http;
 pub mod lg;

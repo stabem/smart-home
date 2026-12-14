@@ -264,7 +264,7 @@ fn switch_number(code: &str) -> Option<u32> {
 }
 
 /// "Canal 3" and the like: the app's own placeholder, not a name the user chose.
-pub(crate) fn is_placeholder_channel(name: &str) -> bool {
+pub fn is_placeholder_channel(name: &str) -> bool {
     let lower = name.to_lowercase();
     lower
         .strip_prefix("canal ")

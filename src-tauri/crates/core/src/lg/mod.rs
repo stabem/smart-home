@@ -79,6 +79,20 @@ impl LgError {
         }
     }
 
+    /// The request did not finish in time.
+    pub fn timeout() -> Self {
+        Self {
+            message: "LG API request aborted: timeout".into(),
+            status: None,
+            timed_out: true,
+        }
+    }
+
+    #[cfg(test)]
+    pub(crate) fn set_message(&mut self, message: String) {
+        self.message = message;
+    }
+
     /// LG's own error code (`2304`, …) when the failure came from the API.
     pub fn api_code(&self) -> Option<&str> {
         let detail = self.message.split_once("): ")?.1;
