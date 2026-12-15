@@ -1,5 +1,23 @@
 {
-  "promise": "MIT LICENSE, README and package.json license field; docs only, no behaviour change.",
-  "scopePaths": ["LICENSE", "README.md", "package.json", ".graphhelm/keel-card.json"],
-  "proof": "node -e \"require('./package.json').license==='MIT'||process.exit(1)\" && test -f LICENSE && echo PROOF_OK"
+  "promise": "#87: after a LAN failure light commands go straight to the cloud, and overlapping commands never fail because of the setup file. This branch edits only home.rs, store/mod.rs, tuya/service.rs and its tests; every other scope path is listed because the branch is stacked on the unmerged Tauri PRs (up to #86) and the check compares with main.",
+  "scopePaths": [
+    "src-tauri/crates/core/src/home.rs",
+    "src-tauri/crates/core/src/store/mod.rs",
+    "src-tauri/crates/core/src/tuya/service.rs",
+    "src-tauri/crates/core/src/tuya/service/tests.rs",
+    ".graphhelm/keel-card.json",
+    "src-tauri/**",
+    "ci/local-ci.sh",
+    "docs/DESIGN.md",
+    "eslint.config.js",
+    "package-lock.json",
+    "package.json",
+    "scripts/gen-tuya-vectors.ts",
+    "src/renderer/main.tsx",
+    "src/renderer/style.css",
+    "src/renderer/tauri-api.test.ts",
+    "src/renderer/tauri-api.ts",
+    "vite.renderer.config.ts"
+  ],
+  "proof": "cargo test --manifest-path src-tauri/Cargo.toml -p smart-home-core"
 }
