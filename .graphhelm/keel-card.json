@@ -1,5 +1,5 @@
 {
-  "promise": "#89: changing brightness keeps a bulb colour, changing colour keeps the brightness, and a group target is a colour or a temperature. This branch edits only home.rs, home/tests.rs, tuya/service.rs and its tests; every other scope path is listed because the branch is stacked on the unmerged Tauri PRs (up to #88) and the check compares with main.",
+  "promise": "#91: the page is never wider than the window while a room opens or closes. This branch edits only src/renderer/style.css; every other scope path is listed because the branch is stacked on the unmerged PRs up to #90 and the check compares with main.",
   "scopePaths": [
     "src-tauri/crates/core/src/home.rs",
     "src-tauri/crates/core/src/store/mod.rs",
