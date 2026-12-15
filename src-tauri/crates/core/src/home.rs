@@ -587,15 +587,21 @@ fn target_patch(target: &GroupTarget) -> LightPatch {
         on: target.on,
         brightness: target.brightness,
         color: target.color.clone(),
-        temperature: target.temperature,
+        // A bulb shows a colour or a white temperature, never both (#89).
+        temperature: target.temperature.filter(|_| target.color.is_none()),
     }
 }
 
 fn merge_target(target: &mut GroupTarget, patch: &LightPatch) {
     target.on = patch.on.or(target.on);
     target.brightness = patch.brightness.or(target.brightness);
-    target.color = patch.color.clone().or(target.color.take());
-    target.temperature = patch.temperature.or(target.temperature);
+    if patch.color.is_some() {
+        target.color = patch.color.clone();
+        target.temperature = None;
+    } else if patch.temperature.is_some() {
+        target.color = None;
+        target.temperature = patch.temperature;
+    }
 }
 
 fn string_map(value: &Value) -> Option<&Map<String, Value>> {

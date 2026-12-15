@@ -848,7 +848,7 @@ async fn a_mapped_v2_bulb_uses_v2_data_points_scaling_and_16_bit_hsv() {
     );
     assert_eq!(
         rig.lan.written(0),
-        json!({"20": true, "21": "colour", "22": 505, "23": 500, "24": "000003e803e8"})
+        json!({"20": true, "21": "colour", "23": 500, "24": "000003e801f4"})
     );
 }
 
@@ -875,11 +875,11 @@ async fn quantized_colour_and_one_step_rounding_still_confirm() {
     let state = rig.service.set_light("light-1", &patch(wanted)).await.unwrap();
     assert_eq!(
         shown(&state),
-        json!({"on": true, "online": true, "brightness": 50, "temperature": 50, "color": "#00025a"})
+        json!({"on": true, "online": true, "brightness": 50, "temperature": 50, "color": "#0004ff"})
     );
     assert_eq!(
         rig.lan.written(0),
-        json!({"20": true, "21": "colour", "22": 515, "23": 510, "24": "00ef03e80161"})
+        json!({"20": true, "21": "colour", "23": 510, "24": "00ef03e801fe"})
     );
     assert!(rig.cloud.sent().is_empty());
 }
@@ -990,8 +990,8 @@ async fn the_cloud_fallback_scales_v2_colour_and_brightness() {
     assert_eq!(
         rig.cloud.sent(),
         [json!([
-            {"code": "switch_led", "value": true}, {"code": "bright_value_v2", "value": 505},
-            {"code": "work_mode", "value": "colour"}, {"code": "colour_data_v2", "value": "{\"h\":0,\"s\":1000,\"v\":1000}"}
+            {"code": "switch_led", "value": true},
+            {"code": "work_mode", "value": "colour"}, {"code": "colour_data_v2", "value": "{\"h\":0,\"s\":1000,\"v\":500}"}
         ])]
     );
 }
@@ -1134,12 +1134,12 @@ async fn a_scan_of_slow_hosts_that_are_not_the_device_ends_within_the_budget() {
 
 #[test]
 fn colours_convert_both_ways_like_the_typescript() {
-    assert_eq!(encode_hsv("#ff0000", false).unwrap(), "000003e803e8");
-    assert_eq!(encode_hsv("#FF0000", true).unwrap(), "ff00000000ffff");
-    assert_eq!(encode_hsv("#00015a", false).unwrap(), "00ef03e80161");
-    assert_eq!(encode_hsv("#ffffff", false).unwrap(), "0000000003e8");
-    assert_eq!(encode_hsv("#000000", false).unwrap(), "000000000000");
-    assert!(encode_hsv("red", false).is_err());
+    assert_eq!(Hsv::parse("#ff0000").unwrap().dp(false), "000003e803e8");
+    assert_eq!(Hsv::parse("#FF0000").unwrap().dp(true), "ff00000000ffff");
+    assert_eq!(Hsv::parse("#00015a").unwrap().dp(false), "00ef03e80161");
+    assert_eq!(Hsv::parse("#ffffff").unwrap().dp(false), "0000000003e8");
+    assert_eq!(Hsv::parse("#000000").unwrap().dp(false), "000000000000");
+    assert!(Hsv::parse("red").is_none());
     assert_eq!(decode_hsv("000003e803e8").as_deref(), Some("#ff0000"));
     assert_eq!(decode_hsv("00ef03e80161").as_deref(), Some("#00025a"));
     assert_eq!(decode_hsv("FF00000000ffff").as_deref(), Some("#ff0000"));
@@ -1223,4 +1223,78 @@ fn light_ids_name_a_device_and_a_channel() {
         (light_id("abc", 1), light_id("abc", 2)),
         ("abc".to_string(), "abc::2".to_string())
     );
+}
+
+/// A bulb the cloud shows in a colour, at 40 %.
+fn coloured() -> FakeCloud {
+    let device = SmartLifeDevice {
+        local_key: String::new(),
+        ..bulb("light-1")
+    };
+    FakeCloud::new(home(device)).with_status(vec![json!({
+        "switch_led": true, "work_mode": "colour", "bright_value_v2": 1000,
+        "colour_data_v2": "{\"h\":210,\"s\":600,\"v\":400}"
+    })])
+}
+
+#[tokio::test(start_paused = true)]
+async fn brightness_keeps_the_colour_and_a_colour_keeps_the_brightness() {
+    let rig = discovered(coloured(), FakeLan::replying(vec![json!({})]), FakeScanner::default()).await;
+    let shown = rig.service.get_state("light-1").await;
+    assert_eq!(
+        shown.brightness,
+        Some(40),
+        "the colour's own brightness, not the white one"
+    );
+    assert_eq!(shown.color.as_deref(), Some("#66b3ff"));
+
+    let change = |value| {
+        let service = rig.service.clone();
+        async move { service.set_light("light-1", &patch(value)).await.unwrap() }
+    };
+    // The status keeps trailing: each change builds on the one before it all the same.
+    change(json!({"brightness": 80})).await;
+    change(json!({"color": "#ff0000"})).await;
+    change(json!({"temperature": 50})).await;
+    let colour = |h: i64, s: i64, v: i64| {
+        json!([
+            {"code": "work_mode", "value": "colour"},
+            {"code": "colour_data_v2", "value": format!(r#"{{"h":{h},"s":{s},"v":{v}}}"#)}
+        ])
+    };
+    assert_eq!(
+        rig.cloud.sent(),
+        [
+            colour(210, 600, 800),
+            colour(0, 1000, 800),
+            json!([{"code": "temp_value_v2", "value": 500}])
+        ]
+    );
+}
+
+#[tokio::test(start_paused = true)]
+async fn brightness_keeps_the_colour_over_the_lan() {
+    let before = json!({"20": true, "21": "colour", "22": 1000, "24": "00d202580190"});
+    let after = json!({"20": true, "21": "colour", "22": 1000, "24": "00d202580320"});
+    let rig = rig(
+        FakeCloud::new(vec![]),
+        FakeLan::replying(vec![before, after]),
+        FakeScanner::announcing("light-1", Version::V33),
+    );
+    let mut device = bulb("light-1");
+    device.dp_map = mapped(&[
+        ("switch_led", 20),
+        ("work_mode", 21),
+        ("bright_value_v2", 22),
+        ("colour_data_v2", 24),
+    ]);
+    rig.service.restore(home(device), None).await;
+    assert_eq!(rig.service.get_state("light-1").await.brightness, Some(40));
+    let state = rig
+        .service
+        .set_light("light-1", &patch(json!({"brightness": 80})))
+        .await
+        .unwrap();
+    assert_eq!(rig.lan.written(1), json!({"21": "colour", "24": "00d202580320"}));
+    assert_eq!((state.brightness, state.color.as_deref()), (Some(80), Some("#66b3ff")));
 }

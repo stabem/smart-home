@@ -1292,3 +1292,26 @@ fn the_electron_setup_json_round_trips_unchanged() {
     let parsed: SavedSetup = serde_json::from_value(stored.clone()).unwrap();
     assert_eq!(serde_json::to_value(&parsed).unwrap(), stored);
 }
+
+#[test]
+fn a_group_target_holds_a_colour_or_a_temperature_never_both() {
+    let patch = |value| serde_json::from_value::<LightPatch>(value).unwrap();
+    let mut target = GroupTarget::default();
+    merge_target(
+        &mut target,
+        &patch(json!({"on": true, "temperature": 30, "brightness": 60})),
+    );
+    merge_target(&mut target, &patch(json!({"color": "#ff0000"})));
+    assert_eq!(
+        target_patch(&target),
+        patch(json!({"on": true, "brightness": 60, "color": "#ff0000"}))
+    );
+    merge_target(&mut target, &patch(json!({"temperature": 30})));
+    assert_eq!(
+        target_patch(&target),
+        patch(json!({"on": true, "brightness": 60, "temperature": 30}))
+    );
+    // Saved by an earlier version with both.
+    target.color = Some("#ff0000".into());
+    assert_eq!(target_patch(&target).temperature, None);
+}
