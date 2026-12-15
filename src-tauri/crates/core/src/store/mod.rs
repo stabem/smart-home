@@ -11,6 +11,7 @@ use std::fmt;
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, PoisonError};
 
 use serde_json::Value;
 
@@ -122,6 +123,8 @@ pub fn validate_setup(value: &Value) -> Result<(), StoreError> {
 pub struct SetupStore {
     dir: PathBuf,
     protector: Box<dyn Protector>,
+    /// One save at a time: they all go through the same temporary file (#87).
+    saving: Mutex<()>,
 }
 
 impl SetupStore {
@@ -129,6 +132,7 @@ impl SetupStore {
         Self {
             dir: dir.into(),
             protector,
+            saving: Mutex::default(),
         }
     }
 
@@ -165,6 +169,7 @@ impl SetupStore {
         validate_setup(value)?;
         let plaintext = serde_json::to_vec(value).map_err(|_| StoreError::Invalid("not serializable"))?;
         let blob = self.protector.protect(&plaintext)?;
+        let _one_at_a_time = self.saving.lock().unwrap_or_else(PoisonError::into_inner);
         fs::create_dir_all(&self.dir)?;
         let temporary = self.dir.join(format!("{FILE_NAME}.tmp"));
         {
@@ -287,6 +292,23 @@ mod tests {
         }
         assert_eq!(store.load().unwrap(), Some(setup));
         assert!(!dir.path().join("setup.dat.tmp").exists());
+    }
+
+    #[test]
+    fn saves_at_the_same_moment_all_succeed() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = SetupStore::new(dir.path(), fake());
+        std::thread::scope(|scope| {
+            for writer in 0..8 {
+                let store = &store;
+                scope.spawn(move || {
+                    for _ in 0..10 {
+                        store.save(&json!({"homes": [], "acs": [], "writer": writer})).unwrap();
+                    }
+                });
+            }
+        });
+        assert!(store.load().unwrap().is_some());
     }
 
     #[test]

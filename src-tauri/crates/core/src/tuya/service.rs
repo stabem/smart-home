@@ -3,7 +3,8 @@
 //! Every light is driven over the LAN when it answers there and through the Smart Life cloud
 //! otherwise. A command counts only when a later status read shows it (#62); a device the cloud
 //! calls offline is reported as "no power" and not retried on the LAN; LAN failures back off
-//! from 5 s to 5 min (#41).
+//! from 5 s to 5 min (#41). After a LAN failure nobody waits for the LAN: reads and commands go
+//! to the cloud, and a background read finds out when the LAN works again (#87).
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::{Arc, Mutex, Weak};
@@ -365,6 +366,8 @@ struct State {
     lan_failures: HashMap<String, LanFailure>,
     offline_ids: HashSet<String>,
     lan_gates: HashMap<String, Arc<AsyncMutex<()>>>,
+    /// Devices whose LAN is being tried again in the background.
+    lan_retries: HashSet<String>,
     address_sink: Option<AddressSink>,
     refreshing: bool,
     background: Vec<tokio::task::JoinHandle<()>>,
@@ -390,6 +393,12 @@ impl State {
             .get(id)
             .is_none_or(|failure| Instant::now() >= failure.retry_at)
             && !self.offline_ids.contains(id)
+    }
+
+    /// True when a caller may wait for the LAN: it has not failed since it last answered, or
+    /// there is no cloud to use instead.
+    fn lan_first(&self, id: &str) -> bool {
+        self.can_try_lan(id) && (self.session.is_none() || !self.lan_failures.contains_key(id))
     }
 }
 
@@ -602,6 +611,31 @@ impl TuyaService {
 
     fn can_try_lan(&self, id: &str) -> bool {
         self.state().can_try_lan(id)
+    }
+
+    fn lan_first(&self, id: &str) -> bool {
+        self.state().lan_first(id)
+    }
+
+    /// Tries a failed LAN again without making anyone wait, once its back-off has passed.
+    fn retry_lan_in_background(&self, device: &LanDevice) {
+        {
+            let mut state = self.state();
+            if !state.lan_failures.contains_key(&device.id)
+                || !state.can_try_lan(&device.id)
+                || !state.lan_retries.insert(device.id.clone())
+            {
+                return;
+            }
+        }
+        let (service, device) = (self.clone(), device.clone());
+        tokio::spawn(async move {
+            // A failure is already in the log, with its version, and extends the back-off.
+            if service.request_with_fallback(&device, None).await.is_ok() {
+                (service.inner.log)(&format!("Tuya id={} LAN answers again", device.id));
+            }
+            service.state().lan_retries.remove(&device.id);
+        });
     }
 
     fn note_online(&self, id: &str, online: Option<bool>) {
@@ -905,25 +939,25 @@ impl TuyaService {
             if self.cloud_online(device_id).await == Some(false) {
                 return LightState::no_power();
             }
-            if self.can_try_lan(device_id) {
-                if let Ok(dps) = self.request_with_fallback(&entry.device, None).await {
-                    let map = {
-                        let mut state = self.state();
-                        let map = state
-                            .device(device_id)
-                            .filter(|device| device.category == "dj")
-                            .map(|device| light_map(device, Some(&dps)));
-                        if let Some(map) = &map {
-                            state.observed_maps.insert(device_id.to_string(), map.clone());
-                        }
-                        map
-                    };
-                    let result = Self::to_state(&entry.category, &dps, dp, map.as_ref());
-                    if result.online {
-                        self.state().last_states.insert(id.to_string(), result.clone());
+            if !self.lan_first(device_id) {
+                self.retry_lan_in_background(&entry.device);
+            } else if let Ok(dps) = self.request_with_fallback(&entry.device, None).await {
+                let map = {
+                    let mut state = self.state();
+                    let map = state
+                        .device(device_id)
+                        .filter(|device| device.category == "dj")
+                        .map(|device| light_map(device, Some(&dps)));
+                    if let Some(map) = &map {
+                        state.observed_maps.insert(device_id.to_string(), map.clone());
                     }
-                    return result;
+                    map
+                };
+                let result = Self::to_state(&entry.category, &dps, dp, map.as_ref());
+                if result.online {
+                    self.state().last_states.insert(id.to_string(), result.clone());
                 }
+                return result;
             }
         }
         self.cloud_state(device_id, dp).await
@@ -1095,7 +1129,12 @@ impl TuyaService {
         let Some(cloud_device) = cloud_device else {
             return Ok(LightState::unknown());
         };
-        if self.cloud_online(device_id).await == Some(false) {
+        // A light the cloud last called online, and that goes through the cloud anyway, is commanded
+        // at once: the answer to the command says whether it is still there.
+        let straight_to_cloud = !(entry.is_some() && self.lan_first(device_id))
+            && self.inner.cloud.device_online(device_id) == Some(true)
+            && !self.state().offline_ids.contains(device_id);
+        if !straight_to_cloud && self.cloud_online(device_id).await == Some(false) {
             return Ok(LightState::no_power());
         }
         let light = cloud_device.category == "dj";
@@ -1105,7 +1144,7 @@ impl TuyaService {
         let observed = self.state().observed_maps.get(device_id).cloned();
         let mut map = observed.clone().unwrap_or_else(|| light_map(&cloud_device, None));
         if let Some(entry) = &entry {
-            if self.can_try_lan(device_id) && light && cloud_device.dp_map.is_none() && observed.is_none() {
+            if self.lan_first(device_id) && light && cloud_device.dp_map.is_none() && observed.is_none() {
                 // Ask the bulb which family of data points it speaks before writing to it.
                 if let Ok(current) = self.request_with_fallback(&entry.device, None).await {
                     map = light_map(&cloud_device, Some(&current));
@@ -1154,7 +1193,7 @@ impl TuyaService {
             return Ok(self.get_state(id).await);
         }
 
-        if let Some(entry) = entry.filter(|_| self.can_try_lan(device_id)) {
+        if let Some(entry) = entry.filter(|_| self.lan_first(device_id)) {
             // The version may have been corrected by a read since `entry` was copied.
             let device = self
                 .state()
