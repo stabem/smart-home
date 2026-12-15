@@ -83,6 +83,7 @@ struct FakeLights {
     scripted: Mutex<HashMap<String, VecDeque<SetAnswer>>>,
     sets: Mutex<Vec<(String, LightPatch)>>,
     lan: Mutex<HashSet<String>>,
+    read_delay: Mutex<Duration>,
     active: AtomicUsize,
     peak: AtomicUsize,
 }
@@ -118,6 +119,10 @@ impl Lights for FakeLights {
 
     fn get_state<'a>(&'a self, id: &'a str) -> BoxFuture<'a, LightState> {
         Box::pin(async move {
+            let delay = *self.read_delay.lock().unwrap();
+            if !delay.is_zero() {
+                tokio::time::sleep(delay).await;
+            }
             self.states
                 .lock()
                 .unwrap()
@@ -1291,4 +1296,51 @@ fn the_electron_setup_json_round_trips_unchanged() {
     });
     let parsed: SavedSetup = serde_json::from_value(stored.clone()).unwrap();
     assert_eq!(serde_json::to_value(&parsed).unwrap(), stored);
+}
+
+#[test]
+fn a_group_target_holds_a_colour_or_a_temperature_never_both() {
+    let patch = |value| serde_json::from_value::<LightPatch>(value).unwrap();
+    let mut target = GroupTarget::default();
+    merge_target(
+        &mut target,
+        &patch(json!({"on": true, "temperature": 30, "brightness": 60})),
+    );
+    merge_target(&mut target, &patch(json!({"color": "#ff0000"})));
+    assert_eq!(
+        target_patch(&target),
+        patch(json!({"on": true, "brightness": 60, "color": "#ff0000"}))
+    );
+    merge_target(&mut target, &patch(json!({"temperature": 30})));
+    assert_eq!(
+        target_patch(&target),
+        patch(json!({"on": true, "brightness": 60, "temperature": 30}))
+    );
+    // Saved by an earlier version with both.
+    target.color = Some("#ff0000".into());
+    assert_eq!(target_patch(&target).temperature, None);
+}
+
+#[tokio::test(start_paused = true)]
+async fn a_reading_under_way_never_brings_the_previous_colour_back() {
+    let h = harness(Some(setup(track_homes())));
+    let colour = |color: &str| json!({"kind": "light.color", "deviceId": TRACK, "color": color});
+    h.home.command(&colour("#ff0000")).await.unwrap();
+    *h.lights.read_delay.lock().unwrap() = Duration::from_millis(50);
+
+    // The popup reads the rooms while the owner picks another colour.
+    let before = h.lights.sets().len();
+    let blue = colour("#0000ff");
+    let (rooms, command) = tokio::join!(h.home.rooms(), h.home.command(&blue));
+    rooms.unwrap();
+    command.unwrap();
+    let sent: Vec<Option<String>> = h
+        .lights
+        .sets()
+        .split_off(before)
+        .into_iter()
+        .map(|(_, patch)| patch.color)
+        .collect();
+    assert_eq!(sent, vec![Some("#0000ff".to_string()); 4]);
+    assert_eq!(h.saved()["groupLastState"][TRACK], json!({"color": "#0000ff"}));
 }
