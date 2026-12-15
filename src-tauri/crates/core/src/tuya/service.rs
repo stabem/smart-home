@@ -630,7 +630,10 @@ impl TuyaService {
         }
         let (service, device) = (self.clone(), device.clone());
         tokio::spawn(async move {
-            let _ = service.request_with_fallback(&device, None).await;
+            // A failure is already in the log, with its version, and extends the back-off.
+            if service.request_with_fallback(&device, None).await.is_ok() {
+                (service.inner.log)(&format!("Tuya id={} LAN answers again", device.id));
+            }
             service.state().lan_retries.remove(&device.id);
         });
     }

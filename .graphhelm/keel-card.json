@@ -6,7 +6,7 @@
     "src-tauri/crates/core/src/tuya/service.rs",
     "src-tauri/crates/core/src/tuya/service/tests.rs",
     ".graphhelm/keel-card.json",
-    "src-tauri/**",
+    "src-tauri/",
     "ci/local-ci.sh",
     "docs/DESIGN.md",
     "eslint.config.js",
