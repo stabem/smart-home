@@ -301,6 +301,29 @@ impl Hsv {
     }
 }
 
+/// The whites the app offers, with the temperature (0 warm, 100 cold) of the white light that makes
+/// each. Mixed from red, green and blue they are dim and hardly change with the brightness (#89).
+const WHITES: [(&str, i64); 3] = [("#ffe0ae", 0), ("#ffffff", 50), ("#d8e9ff", 100)];
+
+fn white_temperature(color: &str) -> Option<i64> {
+    let found = WHITES.iter().find(|(white, _)| white.eq_ignore_ascii_case(color));
+    found.map(|(_, temperature)| *temperature)
+}
+
+/// The offered white closest to what the white light shows.
+fn white_color(temperature: i64) -> String {
+    let closest = WHITES.iter().min_by_key(|(_, white)| (white - temperature).abs());
+    closest.map_or("#ffffff", |(color, _)| color).to_string()
+}
+
+/// What one change sends: `patch` without the colour, which is in `color`.
+struct Plan {
+    patch: LightPatch,
+    color: Option<Hsv>,
+    /// Switch the bulb to its white light.
+    white: bool,
+}
+
 /// Tuya colour value → `#rrggbb`.
 fn decode_hsv(value: &str) -> Option<String> {
     if !value.bytes().all(|byte| byte.is_ascii_hexdigit()) {
@@ -976,6 +999,8 @@ impl TuyaService {
                 state.color = hsv.tint();
                 if Self::lan_shows_color(dps, map) {
                     state.brightness = Some(hsv.brightness());
+                } else if Self::lan_mode(dps, map) == Some("white") {
+                    state.color = state.temperature.map(white_color).or(state.color);
                 }
             }
         }
@@ -988,10 +1013,12 @@ impl TuyaService {
             .and_then(Hsv::from_dp)
     }
 
+    fn lan_mode<'a>(dps: &'a Dps, map: &DpMap) -> Option<&'a str> {
+        point(map, &["work_mode"]).and_then(|(_, dp)| dps.get(&dp.to_string()).and_then(Value::as_str))
+    }
+
     fn lan_shows_color(dps: &Dps, map: &DpMap) -> bool {
-        point(map, &["work_mode"])
-            .and_then(|(_, dp)| dps.get(&dp.to_string()).and_then(Value::as_str))
-            .is_some_and(|mode| mode == "colour")
+        Self::lan_mode(dps, map) == Some("colour")
     }
 
     /// Remembers what a status read said about the bulb showing a colour.
@@ -1039,6 +1066,36 @@ impl TuyaService {
             last.brightness = Some(brightness);
         }
         Ok(planned)
+    }
+
+    /// Turns an offered white into its temperature when the bulb has a white light (`can_white`).
+    /// A bulb leaving a colour takes the brightness of that colour along.
+    fn plan(&self, key: &str, id: &str, patch: &LightPatch, can_white: bool) -> Result<Plan> {
+        let offered = patch.color.as_deref().and_then(white_temperature).filter(|_| can_white);
+        let mut patch = patch.clone();
+        if offered.is_some() {
+            patch.color = None;
+            patch.temperature = offered;
+        }
+        let leaving = {
+            let state = self.state();
+            state
+                .colors
+                .get(id)
+                .filter(|_| patch.color.is_none())
+                .map(|shown| shown.brightness())
+        };
+        let white = offered.is_some() || (patch.temperature.is_some() && leaving.is_some());
+        if white {
+            patch.brightness = patch.brightness.or(leaving);
+        }
+        let color = self.plan_color(key, id, &patch)?;
+        Ok(Plan { patch, color, white })
+    }
+
+    /// Whether `state`, just read, shows what was planned, in the planned kind of light.
+    fn shows_plan(&self, id: &str, state: &LightState, plan: &Plan) -> bool {
+        confirms(state, &plan.patch) && !(plan.white && self.state().colors.contains_key(id))
     }
 
     /// Current state of a light (`device` or `device::channel`).
@@ -1159,9 +1216,13 @@ impl TuyaService {
                     v: js_round(v * factor),
                 };
                 state.color = color.tint();
-                if status.get("work_mode").and_then(Value::as_str) == Some("colour") {
-                    state.brightness = Some(color.brightness());
-                    shown_color = Some(color);
+                match status.get("work_mode").and_then(Value::as_str) {
+                    Some("colour") => {
+                        state.brightness = Some(color.brightness());
+                        shown_color = Some(color);
+                    }
+                    Some("white") => state.color = state.temperature.map(white_color).or(state.color),
+                    _ => {}
                 }
             }
         }
@@ -1171,12 +1232,7 @@ impl TuyaService {
     }
 
     /// The cloud commands for `patch`, limited to what the device says it supports.
-    fn cloud_commands(
-        device: &SmartLifeDevice,
-        dp: u32,
-        patch: &LightPatch,
-        color: Option<Hsv>,
-    ) -> Result<Vec<Command>> {
+    fn cloud_commands(device: &SmartLifeDevice, dp: u32, Plan { patch, color, white }: &Plan) -> Result<Vec<Command>> {
         let supported: HashSet<&str> = device.cloud_codes.iter().flatten().map(String::as_str).collect();
         let choose = |codes: &[String]| -> Result<String> {
             if let Some(found) = codes.iter().find(|code| supported.contains(code.as_str())) {
@@ -1200,6 +1256,13 @@ impl TuyaService {
             };
             commands.push(Command { code, value: json!(on) });
         }
+        let has_mode = supported.is_empty() || supported.contains("work_mode");
+        if *white && has_mode {
+            commands.push(Command {
+                code: "work_mode".into(),
+                value: json!("white"),
+            });
+        }
         if let Some(brightness) = patch.brightness.filter(|_| color.is_none()) {
             let code = choose(&pair("bright_value_v2", "bright_value"))?;
             let value = scale(brightness as f64, &code, true);
@@ -1219,7 +1282,7 @@ impl TuyaService {
         if let Some(color) = color {
             let code = choose(&pair("colour_data_v2", "colour_data"))?;
             let factor = if code == "colour_data_v2" { 1.0 } else { 255.0 / 1000.0 };
-            if supported.is_empty() || supported.contains("work_mode") {
+            if has_mode {
                 commands.push(Command {
                     code: "work_mode".into(),
                     value: json!("colour"),
@@ -1294,7 +1357,17 @@ impl TuyaService {
         if !light && patch.color.is_some() {
             return Err(unsupported("Color"));
         }
-        let color = self.plan_color(&light_id(device_id, dp), device_id, patch)?;
+        let codes = cloud_device.cloud_codes.as_deref().unwrap_or_default();
+        let has = |names: &[&str]| {
+            point(&map, names).is_some()
+                && (codes.is_empty() || names.iter().any(|name| codes.iter().any(|code| code == name)))
+        };
+        let can_white = light && has(&["temp_value_v2", "temp_value"]) && has(&["bright_value_v2", "bright_value"]);
+        let plan = self.plan(&light_id(device_id, dp), device_id, patch, can_white)?;
+        let (patch, color) = (&plan.patch, plan.color);
+        if let Some((_, mode)) = point(&map, &["work_mode"]).filter(|_| plan.white) {
+            dps.insert(mode.to_string(), json!("white"));
+        }
         if let Some(brightness) = patch.brightness.filter(|_| color.is_none()) {
             let (code, target) =
                 point(&map, &["bright_value_v2", "bright_value"]).ok_or_else(|| unavailable("Brightness"))?;
@@ -1335,7 +1408,7 @@ impl TuyaService {
                 Ok(_) => {
                     self.succeeded_lan(&device.id, device.version);
                     let state = self.get_state(id).await;
-                    if confirms(&state, patch) {
+                    if self.shows_plan(device_id, &state, &plan) {
                         return Ok(state);
                     }
                     "LAN set was not confirmed by status".to_string()
@@ -1352,7 +1425,7 @@ impl TuyaService {
             return Ok(LightState::unknown());
         };
         match self
-            .set_through_cloud(&session, &cloud_device, (device_id, dp), patch, color, lan.as_ref())
+            .set_through_cloud(&session, &cloud_device, (device_id, dp), &plan, lan.as_ref())
             .await
         {
             Ok(state) => Ok(state),
@@ -1375,12 +1448,12 @@ impl TuyaService {
         session: &SharedSession,
         device: &SmartLifeDevice,
         (id, dp): (&str, u32),
-        patch: &LightPatch,
-        color: Option<Hsv>,
+        plan: &Plan,
         lan: Option<&LanDevice>,
     ) -> Result<LightState> {
         let seen = self.changes(id);
-        let commands = Self::cloud_commands(device, dp, patch, color)?;
+        let (patch, color) = (&plan.patch, plan.color);
+        let commands = Self::cloud_commands(device, dp, plan)?;
         if let Err(error) = self.inner.cloud.send_commands(session, id, &commands).await {
             if commands.len() < 2 || error.is_device_offline() {
                 return Err(error);
@@ -1395,12 +1468,12 @@ impl TuyaService {
             }
         }
         let mut state = self.cloud_state(id, dp).await;
-        if !confirms(&state, patch) {
+        if !self.shows_plan(id, &state, plan) {
             tokio::time::sleep(CONFIRM_RETRY_DELAY).await;
             self.inner.cloud.invalidate_status(id);
             state = self.cloud_state(id, dp).await;
         }
-        if confirms(&state, patch) {
+        if self.shows_plan(id, &state, plan) {
             return Ok(state);
         }
         // Status could not be read at all: nothing is known, so nothing is claimed.
@@ -1408,8 +1481,13 @@ impl TuyaService {
             return Ok(LightState::unknown());
         }
         // Keep what was sent, not the trailing reading, for the next change to build on.
-        if color.is_some() || patch.temperature.is_some() {
+        if color.is_some() || patch.temperature.is_some() || patch.brightness.is_some() {
             self.note_color(id, color, seen);
+        }
+        if let (Some(brightness), true) = (patch.brightness, self.changes(id) == seen) {
+            if let Some(last) = self.state().last_states.get_mut(&light_id(id, dp)) {
+                last.brightness = Some(brightness);
+            }
         }
         // Status reads fine but still trails the accepted command: report what was asked, flagged.
         (self.inner.log)(&format!("Tuya id={id} step=cloud-confirm result=lag"));
@@ -1417,7 +1495,10 @@ impl TuyaService {
             on: patch.on.unwrap_or(state.on),
             brightness: patch.brightness.or(state.brightness),
             temperature: patch.temperature.or(state.temperature),
-            color: patch.color.clone().or(state.color),
+            color: match patch.temperature.filter(|_| plan.white) {
+                Some(temperature) => state.color.map(|_| white_color(temperature)),
+                None => patch.color.clone().or(state.color),
+            },
             online: true,
             via_cloud: true,
             unconfirmed: true,

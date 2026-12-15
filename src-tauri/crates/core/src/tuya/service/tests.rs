@@ -1267,7 +1267,11 @@ async fn brightness_keeps_the_colour_and_a_colour_keeps_the_brightness() {
         [
             colour(210, 600, 800),
             colour(0, 1000, 800),
-            json!([{"code": "temp_value_v2", "value": 500}])
+            json!([
+                {"code": "work_mode", "value": "white"},
+                {"code": "bright_value_v2", "value": 802},
+                {"code": "temp_value_v2", "value": 500}
+            ])
         ]
     );
 }
@@ -1312,4 +1316,50 @@ async fn a_reading_overtaken_by_a_change_does_not_decide_the_colour() {
         .plan_color("light-1", "light-1", &patch(json!({"brightness": 20})))
         .unwrap();
     assert_eq!(dimmed, Some(red.at_brightness(20)));
+}
+
+#[tokio::test(start_paused = true)]
+async fn an_offered_white_uses_the_white_light_and_the_brightness_stays_on_it() {
+    let rig = discovered(coloured(), FakeLan::replying(vec![json!({})]), FakeScanner::default()).await;
+    rig.service.get_state("light-1").await;
+    for step in [
+        json!({"color": "#D8E9FF"}),
+        json!({"brightness": 80}),
+        json!({"color": "#ffbd75"}),
+    ] {
+        rig.service.set_light("light-1", &patch(step)).await.unwrap();
+    }
+    assert_eq!(
+        rig.cloud.sent(),
+        [
+            json!([
+                {"code": "work_mode", "value": "white"},
+                {"code": "bright_value_v2", "value": 406},
+                {"code": "temp_value_v2", "value": 1000}
+            ]),
+            json!([{"code": "bright_value_v2", "value": 802}]),
+            json!([
+                {"code": "work_mode", "value": "colour"},
+                {"code": "colour_data_v2", "value": r#"{"h":31,"s":541,"v":800}"#}
+            ]),
+        ]
+    );
+}
+
+#[tokio::test(start_paused = true)]
+async fn a_bulb_on_its_white_light_shows_the_offered_white() {
+    let white = json!({
+        "switch_led": true, "work_mode": "white", "bright_value_v2": 1000, "temp_value_v2": 500,
+        "colour_data_v2": "{\"h\":0,\"s\":1000,\"v\":1000}"
+    });
+    let device = SmartLifeDevice {
+        local_key: String::new(),
+        ..bulb("light-1")
+    };
+    let cloud = FakeCloud::new(home(device)).with_status(vec![white]);
+    let rig = discovered(cloud, FakeLan::replying(vec![json!({})]), FakeScanner::default()).await;
+    let state = rig.service.get_state("light-1").await;
+    assert_eq!(state.color.as_deref(), Some("#ffffff"), "not the red it showed before");
+    assert!(confirms(&state, &patch(json!({"color": "#ffffff", "brightness": 100}))));
+    assert!(!confirms(&state, &patch(json!({"color": "#ff0000"}))));
 }
