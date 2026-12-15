@@ -622,6 +622,8 @@ struct State {
     /// True while the light service holds the homes of `saved` (not those of a discovery draft).
     lights_hold_saved: bool,
     group_failures: HashMap<String, Vec<String>>,
+    /// Group id → commands still running. The sync guard leaves such a group alone (#89).
+    group_commands: HashMap<String, usize>,
     /// AC id → when LG last said it is off (2304 or a confirmed OFF).
     authoritative_off: HashMap<String, Instant>,
     /// AC id → until when an optimistic ON is still being confirmed.
@@ -1148,6 +1150,22 @@ impl HomeController {
                 })
                 .cloned()
                 .collect();
+            if drifted.is_empty() || !self.target_stands(&group.id, target) {
+                if drifted.is_empty() {
+                    self.state().group_failures.insert(group.id.clone(), Vec::new());
+                }
+                continue;
+            }
+            for light in &drifted {
+                (self.inner.log)(&format!(
+                    "group drift {} brightness={:?} color={:?} temperature={:?} reapplied={}",
+                    light.name,
+                    light.state.brightness,
+                    light.state.color,
+                    light.state.temperature,
+                    serde_json::to_string(&patch).unwrap_or_default()
+                ));
+            }
             let drifted = self.lan_first(drifted);
             let results = self.drive_members(&drifted, &patch).await;
             let reached =
@@ -1429,7 +1447,38 @@ impl HomeController {
         }
     }
 
+    /// True when the sync guard may act on what a reading showed: nobody is commanding the group
+    /// and nobody has since the reading began, when its target was `target`.
+    fn target_stands(&self, group: &str, target: &GroupTarget) -> bool {
+        let state = self.state();
+        let current = state
+            .saved
+            .as_ref()
+            .and_then(|setup| setup.group_last_state.as_ref())
+            .and_then(|targets| targets.get(group));
+        current == Some(target) && state.group_commands.get(group).copied().unwrap_or(0) == 0
+    }
+
     async fn command_group(&self, group: &LightGroup, rooms: &[Room], patch: &LightPatch) -> Result<()> {
+        // The new target counts from the start: a reading under way must not bring the old one back.
+        {
+            let mut state = self.state();
+            let setup = state
+                .saved
+                .as_mut()
+                .ok_or("Configure devices before sending commands")?;
+            merge_target(
+                setup
+                    .group_last_state
+                    .get_or_insert_with(BTreeMap::new)
+                    .entry(group.id.clone())
+                    .or_default(),
+                patch,
+            );
+        }
+        let _running = GroupCommand::start(self, &group.id);
+        let wanted = serde_json::to_string(patch).unwrap_or_default();
+        (self.inner.log)(&format!("group command {wanted}"));
         let members: Vec<Light> = rooms
             .iter()
             .flat_map(|room| &room.lights)
@@ -1453,19 +1502,7 @@ impl HomeController {
         let updated = {
             let mut state = self.state();
             state.group_failures.insert(group.id.clone(), failed.clone());
-            let setup = state
-                .saved
-                .as_mut()
-                .ok_or("Configure devices before sending commands")?;
-            merge_target(
-                setup
-                    .group_last_state
-                    .get_or_insert_with(BTreeMap::new)
-                    .entry(group.id.clone())
-                    .or_default(),
-                patch,
-            );
-            setup.clone()
+            state.saved.clone().ok_or("Configure devices before sending commands")?
         };
         // The lights already changed; a target that could not be saved is not their failure (#87).
         if let Err(error) = self.persist(&updated) {
@@ -1588,6 +1625,30 @@ impl HomeController {
             ok: error.is_none(),
             state,
             error: error.map(str::to_string),
+        }
+    }
+}
+
+/// Counts one running command of a group for as long as it lives, also when it is cut off.
+struct GroupCommand {
+    home: HomeController,
+    group: String,
+}
+
+impl GroupCommand {
+    fn start(home: &HomeController, group: &str) -> Self {
+        *home.state().group_commands.entry(group.to_string()).or_insert(0) += 1;
+        Self {
+            home: home.clone(),
+            group: group.to_string(),
+        }
+    }
+}
+
+impl Drop for GroupCommand {
+    fn drop(&mut self) {
+        if let Some(running) = self.home.state().group_commands.get_mut(&self.group) {
+            *running = running.saturating_sub(1);
         }
     }
 }

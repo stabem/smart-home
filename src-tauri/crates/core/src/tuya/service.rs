@@ -407,6 +407,8 @@ struct State {
     last_states: HashMap<String, LightState>,
     /// Bulbs showing a colour (not white), with that colour.
     colors: HashMap<String, Hsv>,
+    /// Changes asked of each bulb so far; a reading that began before the latest is outdated.
+    changes: HashMap<String, u64>,
     observed_maps: HashMap<String, DpMap>,
     working_versions: HashMap<String, Version>,
     lan_failures: HashMap<String, LanFailure>,
@@ -993,12 +995,20 @@ impl TuyaService {
     }
 
     /// Remembers what a status read said about the bulb showing a colour.
-    fn note_color(&self, id: &str, color: Option<Hsv>) {
+    /// `seen` is [`Self::changes`] from before the read: one that a change overtook is ignored.
+    fn note_color(&self, id: &str, color: Option<Hsv>, seen: u64) {
         let mut state = self.state();
+        if state.changes.get(id).copied().unwrap_or(0) != seen {
+            return;
+        }
         match color {
             Some(color) => state.colors.insert(id.to_string(), color),
             None => state.colors.remove(id),
         };
+    }
+
+    fn changes(&self, id: &str) -> u64 {
+        self.state().changes.get(id).copied().unwrap_or(0)
     }
 
     /// The colour to send for `patch`, or `None` when it concerns the white light. A new colour
@@ -1006,6 +1016,7 @@ impl TuyaService {
     /// once, so that a second command on its heels builds on it.
     fn plan_color(&self, key: &str, id: &str, patch: &LightPatch) -> Result<Option<Hsv>> {
         let mut state = self.state();
+        *state.changes.entry(id.to_string()).or_insert(0) += 1;
         let brightness = patch
             .brightness
             .or_else(|| state.colors.get(id).map(|shown| shown.brightness()))
@@ -1033,6 +1044,7 @@ impl TuyaService {
     /// Current state of a light (`device` or `device::channel`).
     pub async fn get_state(&self, id: &str) -> LightState {
         let (device_id, dp) = channel(id);
+        let seen = self.changes(device_id);
         let entry = self.state().devices.get(device_id).cloned();
         if let Some(entry) = &entry {
             if self.cloud_online(device_id).await == Some(false) {
@@ -1054,7 +1066,7 @@ impl TuyaService {
                 };
                 if let Some(map) = &map {
                     let color = Self::lan_color(&dps, map).filter(|_| Self::lan_shows_color(&dps, map));
-                    self.note_color(device_id, color);
+                    self.note_color(device_id, color, seen);
                 }
                 let result = Self::to_state(&entry.category, &dps, dp, map.as_ref());
                 if result.online {
@@ -1083,6 +1095,7 @@ impl TuyaService {
             return LightState::unknown();
         };
         let key = light_id(id, dp);
+        let seen = self.changes(id);
         let status = match self.inner.cloud.device_status(&session, id).await {
             Ok(status) => status,
             Err(error) => {
@@ -1152,7 +1165,7 @@ impl TuyaService {
                 }
             }
         }
-        self.note_color(id, shown_color);
+        self.note_color(id, shown_color, seen);
         self.state().last_states.insert(key, state.clone());
         state
     }
@@ -1366,6 +1379,7 @@ impl TuyaService {
         color: Option<Hsv>,
         lan: Option<&LanDevice>,
     ) -> Result<LightState> {
+        let seen = self.changes(id);
         let commands = Self::cloud_commands(device, dp, patch, color)?;
         if let Err(error) = self.inner.cloud.send_commands(session, id, &commands).await {
             if commands.len() < 2 || error.is_device_offline() {
@@ -1395,7 +1409,7 @@ impl TuyaService {
         }
         // Keep what was sent, not the trailing reading, for the next change to build on.
         if color.is_some() || patch.temperature.is_some() {
-            self.note_color(id, color);
+            self.note_color(id, color, seen);
         }
         // Status reads fine but still trails the accepted command: report what was asked, flagged.
         (self.inner.log)(&format!("Tuya id={id} step=cloud-confirm result=lag"));

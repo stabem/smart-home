@@ -1298,3 +1298,18 @@ async fn brightness_keeps_the_colour_over_the_lan() {
     assert_eq!(rig.lan.written(1), json!({"21": "colour", "24": "00d202580320"}));
     assert_eq!((state.brightness, state.color.as_deref()), (Some(80), Some("#66b3ff")));
 }
+
+#[tokio::test(start_paused = true)]
+async fn a_reading_overtaken_by_a_change_does_not_decide_the_colour() {
+    let rig = discovered(coloured(), FakeLan::replying(vec![json!({})]), FakeScanner::default()).await;
+    rig.service.get_state("light-1").await;
+    let seen = rig.service.changes("light-1");
+    let wanted = patch(json!({"color": "#ff0000"}));
+    let red = rig.service.plan_color("light-1", "light-1", &wanted).unwrap().unwrap();
+    rig.service.note_color("light-1", Hsv::parse("#0000ff"), seen);
+    let dimmed = rig
+        .service
+        .plan_color("light-1", "light-1", &patch(json!({"brightness": 20})))
+        .unwrap();
+    assert_eq!(dimmed, Some(red.at_brightness(20)));
+}
