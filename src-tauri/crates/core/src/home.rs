@@ -1461,7 +1461,10 @@ impl HomeController {
             );
             setup.clone()
         };
-        self.persist(&updated)?;
+        // The lights already changed; a target that could not be saved is not their failure (#87).
+        if let Err(error) = self.persist(&updated) {
+            (self.inner.log)(&format!("Setup save after group command failed: {error}"));
+        }
         if failed.is_empty() {
             return Ok(());
         }

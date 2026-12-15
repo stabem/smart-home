@@ -307,6 +307,11 @@ fn no_power() -> Value {
     json!({"on": false, "online": false, "reason": "sem energia ou fora da rede"})
 }
 
+/// Lets a LAN retry started in the background finish.
+async fn background() {
+    tokio::time::sleep(Duration::from_millis(1)).await;
+}
+
 fn offline_error() -> CloudError {
     CloudError::message("Smart Life device request rejected code=2001 msg=device is offline")
 }
@@ -414,14 +419,53 @@ async fn failed_lan_attempts_back_off_and_keep_the_version_that_answered() {
     assert_eq!(rig.lan.count(), 2, "no LAN attempt while backing off");
     tokio::time::advance(Duration::from_millis(5000)).await;
     rig.service.get_state("light-1").await;
+    background().await;
     assert_eq!(rig.lan.versions(), ["3.3", "3.3", "3.3"]);
     // The second failure doubles the wait.
     tokio::time::advance(Duration::from_millis(5000)).await;
     rig.service.get_state("light-1").await;
+    background().await;
     assert_eq!(rig.lan.count(), 3);
     tokio::time::advance(Duration::from_millis(5000)).await;
     rig.service.get_state("light-1").await;
+    background().await;
     assert_eq!(rig.lan.count(), 4);
+}
+
+#[tokio::test(start_paused = true)]
+async fn after_a_lan_failure_nobody_waits_for_the_lan_and_it_is_found_again_in_the_background() {
+    let mut device = bulb("light-1");
+    device.ip = Some(IP.into());
+    let cloud = FakeCloud::new(vec![]).with_status(vec![json!({"switch_led": true})]);
+    *cloud.online.lock().unwrap() = Some(true);
+    let mut lan = FakeLan::new(vec![Err(LanError::Offline)]);
+    lan.delay = Duration::from_millis(1500);
+    let rig = rig(cloud, lan, FakeScanner::announcing("light-1", Version::V35));
+    rig.service.restore(home(device), Some(session())).await;
+    rig.service.get_state("light-1").await;
+    assert_eq!(rig.lan.count(), 3, "the first read tries every version");
+
+    // The back-off is over, so the LAN may be tried again, but not at the caller's expense.
+    tokio::time::advance(Duration::from_secs(6)).await;
+    let reads = rig.cloud.status_calls.load(Ordering::SeqCst);
+    let started = Instant::now();
+    let on = patch(json!({"on": true}));
+    let state = rig.service.set_light("light-1", &on).await.unwrap();
+    assert!(state.on && state.via_cloud);
+    assert_eq!(started.elapsed(), Duration::ZERO);
+    assert_eq!(rig.lan.count(), 3);
+    assert_eq!(
+        rig.cloud.status_calls.load(Ordering::SeqCst),
+        reads + 1,
+        "only the confirming read"
+    );
+
+    rig.lan.answers.set(vec![Ok(dps(json!({"20": true})))]);
+    assert!(rig.service.get_state("light-1").await.via_cloud);
+    assert_eq!(started.elapsed(), Duration::ZERO);
+    tokio::time::sleep(Duration::from_secs(2)).await;
+    assert_eq!(rig.lan.count(), 4);
+    assert!(!rig.service.get_state("light-1").await.via_cloud, "back on the LAN");
 }
 
 #[tokio::test(start_paused = true)]
